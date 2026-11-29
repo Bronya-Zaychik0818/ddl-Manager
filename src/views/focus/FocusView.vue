@@ -6,6 +6,7 @@ import { PETS } from './data'
 import type { PetKey } from './types'
 import { ensurePinia } from './ensurePinia'
 import { useFocusStore } from './focusStore'
+import { playChime } from './chime'
 
 // store 的 pinia 实例在 useFocusStore() 调用时才需要，故先 ensure 再取用
 ensurePinia()
@@ -58,6 +59,7 @@ function applyCustom(): void {
 function start(): void {
   if (running.value) return
   running.value = true
+  playChime()
   timerId = window.setInterval(() => {
     left.value -= 1
     if (left.value <= 0) {
@@ -89,6 +91,7 @@ function reset(): void {
 function onComplete(): void {
   const minutes = Math.round(total.value / 60)
   store.completeSession(minutes)
+  playChime()
   toast.value = `专注完成！+20 经验`
   showToast()
   left.value = total.value

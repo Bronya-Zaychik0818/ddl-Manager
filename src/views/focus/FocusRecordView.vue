@@ -78,7 +78,7 @@ function formatTime(ts: number): string {
       </div>
     </div>
 
-    <div class="hint">记录自动保存在本机浏览器中，只统计你自己的专注，不涉及任务数据。</div>
+    <div class="hint">每一次专注都值得被记住，回头看看，你已经坚持了这么久～</div>
   </section>
 </template>
 
