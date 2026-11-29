@@ -223,6 +223,9 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 .focus {
   font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   color: #4a3b2c;
+  background: #fffdf7;
+  border-radius: 12px;
+  padding: 16px;
 }
 .title { font-size: 18px; font-weight: 800; color: #6b4e2e; text-align: center; }
 .petstage {
