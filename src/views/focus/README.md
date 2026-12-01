@@ -13,7 +13,7 @@
 
 ## 数据：本模块自洽，不依赖共享任务 Store
 
-`focusStore.ts` 用 Pinia 管理宠物、经验、统计与记录，统一持久化在 `localStorage` 的 `ddl-focus-state-v1`。独立预览由 `ensurePinia.ts` 提供无全局 Pinia 时的兜底。
+`focusStore.ts` 用 Pinia 管理宠物、经验、统计与记录，统一持久化在 `localStorage` 的 `ddl-focus-state-v1`。`ensurePinia.ts` 提供无全局 Pinia 时的兜底，保证页面单独打开也能读数据。
 
 - 完成专注 `completeSession(minutes, task?)` 才加经验（+20）并写一条记录，其他入口不加经验
 - 记录结构 `FocusRecord`：`{ id, minutes, petKey, finishedAt, taskId?, taskTitle?, legacy? }`
@@ -27,7 +27,7 @@
 
 `taskBridge.ts` 改为只读 A 落盘的任务数据（`localStorage` 的 `ddl-manager:tasks`），提取 `id`/`title`/`status`。效果：
 
-- 独立预览读不到任务 → 显示"暂无任务"，不报错
+- 读不到任务数据 → 显示"暂无任务"，不报错
 - 合并进 main 后 → 自动读到 A 的真实任务
 - 所选任务写入专注记录的 `taskId`/`taskTitle`（存标题快照，任务后来改名/删除不影响历史）
 
@@ -59,4 +59,4 @@ C 不读取 B 的日历与时间块数据，两边没有共享字段或接口。
 
 ## 样式
 
-三个页面根节点钉死浅米色底 `background: #fffdf7`，深色模式下不会出现黑底深棕字看不清。整体保留暖黄陪伴风，嵌在 A 的紫色框架中作为专注区的色调区隔。`focus.html` + `preview.ts` 是开发期独立预览入口（手机宽度展示壳），合并后不影响真实页面。
+三个页面**对齐 A/D 的公共样式**：浅灰底卡片（`--surface: #f7f7f9`）+ 浅灰细边框，低饱和紫 `#8b5cf6` 只作点缀（选中态、按钮、经验条），不再使用旧的暖黄陪伴风。宠物区与计时区左右两栏对齐、等高，高度不同时内容垂直居中；记录与徽章卡片的鼓励语移到卡片底部，用紫色淡底背景框强调。整体在深色模式下同样可读。

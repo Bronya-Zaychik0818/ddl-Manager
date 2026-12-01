@@ -84,26 +84,35 @@ function formatTime(ts: number): string {
 </template>
 
 <style scoped>
-.records { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #4a3b2c; background: #fffdf7; border-radius: 12px; padding: 16px; }
-.back { background: none; border: none; color: #a08b6e; font-size: 13px; cursor: pointer; padding: 0 0 6px; }
-.back:hover { color: #c0651b; }
-.title { font-size: 18px; font-weight: 800; color: #6b4e2e; text-align: center; margin-bottom: 4px; }
-.sub { font-size: 12px; color: #a08b6e; text-align: center; }
-.stats { display: flex; gap: 12px; margin-top: 16px; }
-.stat { flex: 1; background: #fffdf7; border: 2px dashed #dcc9a6; border-radius: 14px; padding: 12px 8px; text-align: center; }
-.num { font-size: 26px; font-weight: 800; color: #c0651b; font-variant-numeric: tabular-nums; }
-.lab { font-size: 11px; color: #a08b6e; margin-top: 2px; }
-.empty { text-align: center; padding: 34px 12px; margin-top: 16px; background: #fffdf7; border: 2px dashed #dcc9a6; border-radius: 16px; }
+/* 对齐 A/D 公共样式：浅灰卡片 + 细边框，低饱和紫点缀 */
+.records {
+  --text:#6b6375; --text-h:#08060d; --surface:#f7f7f9; --card:#f7f7f9;
+  --border:#e3e2e5; --accent:#8b5cf6; --accent-bg:rgba(139,92,246,.08);
+  font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--text); font-size: 14px; line-height: 1.6;
+  background: #fff; border-radius: 12px; padding: 24px; box-sizing: border-box;
+}
+.records *{box-sizing:border-box;}
+.back { background: none; border: none; color: var(--text); font-size: 13px; cursor: pointer; padding: 0 0 6px; font-family: inherit; }
+.back:hover { color: var(--accent); }
+.title { font-size: 24px; font-weight: 700; color: var(--text-h); margin: 0 0 5px; }
+.sub { font-size: 14px; color: var(--text); }
+.stats { display: flex; gap: 18px; margin-top: 20px; }
+.stat { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.num { font-size: 30px; font-weight: 700; color: var(--text-h); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.lab { font-size: 12px; color: var(--text); margin-top: 6px; }
+.empty { text-align: center; padding: 34px 12px; margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
 .empty-ic { font-size: 34px; }
-.empty-t { font-size: 14px; font-weight: 700; color: #7a6549; margin-top: 8px; }
-.empty-s { font-size: 11px; color: #a89170; margin-top: 6px; line-height: 1.5; }
-.list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; max-height: 340px; overflow-y: auto; }
-.row { display: flex; align-items: center; gap: 10px; background: #fffdf7; border: 1.5px solid #e8d9bd; border-radius: 14px; padding: 10px 12px; }
-.pet { width: 40px; height: 40px; flex: none; }
+.empty-t { font-size: 14px; font-weight: 600; color: var(--text-h); margin-top: 8px; }
+.empty-s { font-size: 12px; color: var(--text); margin-top: 6px; line-height: 1.5; }
+.list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; max-height: 420px; overflow-y: auto; }
+.row { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.pet { width: 42px; height: 42px; flex: none; }
+.pet :deep(svg){width:100%;height:100%;}
 .info { flex: 1; min-width: 0; }
-.mins { font-size: 13px; font-weight: 700; color: #6b4e2e; }
-.taskline { font-size: 11px; color: #c0651b; margin-top: 3px; font-weight: 600; }
-.meta { font-size: 10px; color: #a89170; margin-top: 3px; }
-.xp { font-size: 11px; font-weight: 700; color: #6e9e7c; white-space: nowrap; }
-.hint { background: #fdf0de; border-left: 3px solid #c0651b; border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #8a5a28; margin-top: 18px; line-height: 1.5; }
+.mins { font-size: 13px; font-weight: 600; color: var(--text-h); }
+.taskline { font-size: 11px; color: var(--accent); margin-top: 3px; font-weight: 600; }
+.meta { font-size: 11px; color: var(--text); margin-top: 3px; }
+.xp { font-size: 11px; font-weight: 600; color: #2f9e7d; white-space: nowrap; }
+.hint { display:flex;align-items:flex-start;gap:10px;background:linear-gradient(90deg,rgba(139,92,246,.12),rgba(139,92,246,.03));border-left:4px solid var(--accent);border-radius:8px;padding:11px 14px;font-size:13px;color:#57437a;font-weight:500;line-height:1.55;margin-top:20px; }
 </style>
