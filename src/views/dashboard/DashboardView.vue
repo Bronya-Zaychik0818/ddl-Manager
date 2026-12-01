@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { dailyStats, dateKey, history, parseDate, periodDays, summarize, type Period } from './metrics'
 import type { DashboardTask, FocusSession } from './types'
+import ReviewNotes from './ReviewNotes.vue'
 import './dashboard.css'
 
 const props = defineProps<{ tasks: DashboardTask[]; focusSessions: FocusSession[]; focusDemo?: boolean }>()
@@ -132,5 +133,6 @@ const dayDescription = (key: string, completed: number, minutes: number) =>
         <p v-if="!filteredRecords.length" class="empty">{{ selectedDate || historyFilter !== 'all' ? '当前筛选没有记录。' : '暂无带时间的完成或专注记录。' }}</p>
       </article>
     </section>
+    <ReviewNotes :selected-date="selectedDate" @clear-date="clearSelection" />
   </section>
 </template>
