@@ -4,6 +4,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { PETS, BADGES, XP_PER_SESSION } from './data'
+import { toFocusSessions } from './dashboardBridge'
 import type { PetKey, FocusRecord, FocusSnapshot } from './types'
 
 const STORAGE_KEY = 'ddl-focus-state-v1'
@@ -90,6 +91,10 @@ export const useFocusStore = defineStore('focus', () => {
 
   const unlockedCount = computed(() => BADGES.filter((b) => isUnlocked(b.key)).length)
 
+  // 供 D 模块 Dashboard 直接使用：把本模块记录转成她要的 FocusSession[]。
+  // 她那边读 focus.dashboardSessions 即可，不用自己转换字段或 import 我们的模块文件。
+  const dashboardSessions = computed(() => toFocusSessions(records.value))
+
   function setPet(key: PetKey): void {
     petKey.value = key
     persist()
@@ -124,6 +129,7 @@ export const useFocusStore = defineStore('focus', () => {
     level,
     levelProgress,
     unlockedCount,
+    dashboardSessions,
     isUnlocked,
     setPet,
     completeSession,
