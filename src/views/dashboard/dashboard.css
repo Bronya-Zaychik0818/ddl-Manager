@@ -61,6 +61,16 @@
 .dashboard .section-heading { align-items: center; margin-bottom: 14px; }
 .dashboard .section-heading h2 { margin: 0; }
 .dashboard .switch { display: flex; flex-wrap: wrap; gap: 4px; }
+.dashboard .period-nav,
+.dashboard .history-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dashboard .period-nav > span { margin: 0 6px; color: var(--text-h); font-size: 14px; font-weight: 600; }
+.dashboard .btn:disabled { opacity: .5; cursor: not-allowed; }
 .dashboard .period-totals {
   display: flex;
   flex-wrap: wrap;
@@ -90,7 +100,18 @@
   min-width: 0;
   color: var(--text);
   font-size: 11px;
+  padding: 0 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
 }
+.dashboard .bar-column:hover:not(:disabled) { background: var(--accent-bg); }
+.dashboard .bar-column.selected { border-color: var(--accent); background: var(--accent-bg); }
+.dashboard .bar-column.future { opacity: .45; cursor: not-allowed; }
+.dashboard .bar-column:focus-visible,
+.dashboard .heat-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .dashboard .bar-value { height: 18px; }
 .dashboard .bar-track {
   display: flex;
@@ -118,6 +139,8 @@
 }
 .dashboard .heat-cell,
 .dashboard .heat-legend i { border-radius: 3px; background: var(--bg); border: 1px solid var(--border); }
+.dashboard .heat-cell { padding: 0; cursor: pointer; }
+.dashboard .heat-cell.selected { outline: 2px solid var(--text-h); outline-offset: 1px; }
 .dashboard .heat-cell.level-1, .dashboard .heat-legend .level-1 { background: var(--accent-bg); }
 .dashboard .heat-cell.level-2, .dashboard .heat-legend .level-2 { background: var(--accent-border); }
 .dashboard .heat-cell.level-3, .dashboard .heat-legend .level-3 { background: var(--accent); opacity: .72; }
@@ -154,4 +177,5 @@
   .dashboard .panel { padding: 12px; }
   .dashboard .history-list li { align-items: flex-start; }
   .dashboard .history-list time { font-size: 10px; }
+  .dashboard .period-nav > span { order: -1; width: 100%; margin: 0 0 4px; }
 }
