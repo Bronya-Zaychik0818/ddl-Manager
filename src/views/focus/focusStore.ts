@@ -96,7 +96,8 @@ export const useFocusStore = defineStore('focus', () => {
   }
 
   // 完成一轮专注：累加统计与经验、记一笔，唯一加经验入口。
-  function completeSession(minutes: number): void {
+  // task 可选：传入时把任务 id 与标题快照写进记录，供统计与记录页关联展示。
+  function completeSession(minutes: number, task?: { id: string; title: string }): void {
     sessions.value += 1
     totalMinutes.value += minutes
     xp.value += XP_PER_SESSION
@@ -105,6 +106,7 @@ export const useFocusStore = defineStore('focus', () => {
       minutes,
       petKey: petKey.value,
       finishedAt: Date.now(),
+      ...(task ? { taskId: task.id, taskTitle: task.title } : {}),
     })
     if (records.value.length > MAX_RECORDS) {
       records.value = records.value.slice(0, MAX_RECORDS)

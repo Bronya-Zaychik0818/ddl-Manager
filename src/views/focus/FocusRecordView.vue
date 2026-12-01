@@ -70,6 +70,7 @@ function formatTime(ts: number): string {
         </div>
         <div class="info">
           <div class="mins">专注 {{ r.minutes }} 分钟</div>
+          <div v-if="r.taskTitle" class="taskline">关联任务 · {{ r.taskTitle }}</div>
           <div class="meta">
             {{ r.legacy ? '历史专注（时间未记录）' : formatTime(r.finishedAt) }} · {{ petName(r.petKey) }} 陪伴
           </div>
@@ -101,6 +102,7 @@ function formatTime(ts: number): string {
 .pet { width: 40px; height: 40px; flex: none; }
 .info { flex: 1; min-width: 0; }
 .mins { font-size: 13px; font-weight: 700; color: #6b4e2e; }
+.taskline { font-size: 11px; color: #c0651b; margin-top: 3px; font-weight: 600; }
 .meta { font-size: 10px; color: #a89170; margin-top: 3px; }
 .xp { font-size: 11px; font-weight: 700; color: #6e9e7c; white-space: nowrap; }
 .hint { background: #fdf0de; border-left: 3px solid #c0651b; border-radius: 6px; padding: 8px 10px; font-size: 11px; color: #8a5a28; margin-top: 18px; line-height: 1.5; }

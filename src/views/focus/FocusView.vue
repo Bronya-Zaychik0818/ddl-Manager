@@ -7,6 +7,7 @@ import type { PetKey } from './types'
 import { ensurePinia } from './ensurePinia'
 import { useFocusStore } from './focusStore'
 import { playChime } from './chime'
+import { loadFocusTasks, type FocusTaskOption } from './taskBridge'
 
 // store 的 pinia 实例在 useFocusStore() 调用时才需要，故先 ensure 再取用
 ensurePinia()
@@ -16,6 +17,19 @@ const emit = defineEmits<{
   (e: 'open-badges'): void
   (e: 'open-records'): void
 }>()
+
+// ---- 关联任务（只读 A 的任务数据，不依赖 A 的 store 文件） ----
+const tasks = ref<FocusTaskOption[]>(loadFocusTasks())
+const selectedTaskId = ref<string>('')
+const selectedTask = computed(() => tasks.value.find((t) => t.id === selectedTaskId.value))
+
+function refreshTasks(): void {
+  tasks.value = loadFocusTasks()
+  // 当前选中项若已不存在（任务被删/改），清空选择，避免记录关联到无效任务
+  if (selectedTaskId.value && !tasks.value.some((t) => t.id === selectedTaskId.value)) {
+    selectedTaskId.value = ''
+  }
+}
 
 // ---- 计时器状态 ----
 const PRESETS = [25, 45, 60]
@@ -90,9 +104,10 @@ function reset(): void {
 
 function onComplete(): void {
   const minutes = Math.round(total.value / 60)
-  store.completeSession(minutes)
+  const task = selectedTask.value
+  store.completeSession(minutes, task ? { id: task.id, title: task.title } : undefined)
   playChime()
-  toast.value = `专注完成！+20 经验`
+  toast.value = task ? `「${task.title}」专注完成！+20 经验` : '专注完成！+20 经验'
   showToast()
   left.value = total.value
 }
@@ -166,6 +181,37 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
           @click="switchPet(p.key)"
         >
           {{ p.name }}
+        </button>
+      </div>
+    </div>
+
+    <!-- 关联任务 -->
+    <div class="taskpick">
+      <div class="tp-head">
+        <span class="tp-title">这次专注做什么？</span>
+        <button type="button" class="tp-refresh" @click="refreshTasks">刷新任务</button>
+      </div>
+      <div v-if="tasks.length === 0" class="tp-empty">
+        暂无任务可选，直接专注也可以～ 在「任务」页添加后，回来点刷新就能关联了。
+      </div>
+      <div v-else class="tp-list">
+        <button
+          type="button"
+          class="tp-item"
+          :class="{ on: selectedTaskId === '' }"
+          @click="selectedTaskId = ''"
+        >
+          不关联任务
+        </button>
+        <button
+          v-for="t in tasks"
+          :key="t.id"
+          type="button"
+          class="tp-item"
+          :class="{ on: selectedTaskId === t.id }"
+          @click="selectedTaskId = t.id"
+        >
+          {{ t.title }}
         </button>
       </div>
     </div>
@@ -245,6 +291,15 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 .petswitch { display: flex; gap: 8px; margin-top: 10px; }
 .ps { border: 2px solid #e5d5b8; background: #fffdf7; border-radius: 20px; padding: 6px 12px; font-size: 12px; color: #8a7355; cursor: pointer; }
 .ps.on { border-color: #c0651b; color: #c0651b; font-weight: 700; background: #fdf0de; }
+.taskpick { background: #fffdf7; border: 2px dashed #dcc9a6; border-radius: 16px; padding: 12px; margin-top: 14px; }
+.tp-head { display: flex; align-items: center; justify-content: space-between; }
+.tp-title { font-size: 13px; font-weight: 700; color: #6b4e2e; }
+.tp-refresh { border: 1px solid #e0cdb0; background: #fdf6e9; color: #8a5a28; border-radius: 8px; padding: 4px 10px; font-size: 11px; cursor: pointer; }
+.tp-refresh:hover { border-color: #c0651b; color: #c0651b; }
+.tp-empty { font-size: 11px; color: #a89170; line-height: 1.6; margin-top: 10px; }
+.tp-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; max-height: 120px; overflow-y: auto; }
+.tp-item { border: 1.5px solid #e0cdb0; background: #fffdf7; border-radius: 12px; padding: 6px 12px; font-size: 12px; color: #7a6549; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-item.on { background: #c0651b; color: #fff; border-color: #c0651b; }
 .timer { text-align: center; margin-top: 14px; }
 .tnum { font-size: 52px; font-weight: 800; color: #6b4e2e; letter-spacing: 2px; font-variant-numeric: tabular-nums; }
 .tlbl { font-size: 11px; color: #a08b6e; margin-top: 2px; }
