@@ -51,6 +51,12 @@ D 的 Dashboard 通过 props 接收 `focusSessions: FocusSession[]`，其结构�
 
 注意：接线层不在 C 分支内，需整合时由负责路由/App.vue 的同学补上。C 只负责提供格式正确的数据。
 
+## 与 B（日历模块）的关系
+
+C 不读取 B 的日历与时间块数据，两边没有共享字段或接口。B 维护的是 A 的任务与时间的关联（任务排在什么日期/时段），C 维护的是专注记录，二者互不依赖。
+
+但专注记录带有 `taskId` 和 `finishedAt`（何时、为哪个任务专注了多久），若日历需要在某天的任务旁展示当天专注时长，可复用与 D 相同的 `focusStore.dashboardSessions`（每条含 `startedAt` + `durationMinutes`），由整合层按日期传入。C 无需为此改动。
+
 ## 样式
 
 三个页面根节点钉死浅米色底 `background: #fffdf7`，深色模式下不会出现黑底深棕字看不清。整体保留暖黄陪伴风，嵌在 A 的紫色框架中作为专注区的色调区隔。`focus.html` + `preview.ts` 是开发期独立预览入口（手机宽度展示壳），合并后不影响真实页面。
