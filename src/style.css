@@ -135,6 +135,28 @@ code {
   box-sizing: border-box;
 }
 
+@media (max-width: 580px) {
+  .app-header {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 16px;
+  }
+
+  .app-nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .app-nav a {
+    flex: none;
+  }
+
+  .app-main {
+    padding: 16px;
+  }
+}
+
 .page {
   display: flex;
   flex-direction: column;

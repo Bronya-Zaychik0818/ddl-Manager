@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import { createDemoData } from './views/dashboard/demoData'
+import { storeToRefs } from 'pinia'
+import { useTaskStore } from './stores/task'
+import { createDemoFocusSessions } from './views/dashboard/demoData'
 
-const demo = createDemoData()
+const { allTasks } = storeToRefs(useTaskStore())
+const focusSessions = createDemoFocusSessions()
 </script>
 
 <template>
@@ -21,7 +24,7 @@ const demo = createDemoData()
       <RouterView v-slot="{ Component, route }">
         <component
           :is="Component"
-          v-bind="route.path === '/dashboard' ? { tasks: demo.tasks, focusSessions: demo.focusSessions, demo: true } : {}"
+          v-bind="route.path === '/dashboard' ? { tasks: allTasks, focusSessions, focusDemo: true } : {}"
         />
       </RouterView>
     </main>
