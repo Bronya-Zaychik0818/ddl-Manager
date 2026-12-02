@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { Task } from '@/types/task'
-import notePaper from '../assets/task-note-v1.png'
+import notePaper from '@/assets/task_clicked_note.png'
 
 const props = defineProps<{ task: Task }>()
 const emit = defineEmits<{ close: [] }>()
