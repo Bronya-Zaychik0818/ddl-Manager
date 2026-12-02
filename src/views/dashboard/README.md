@@ -2,9 +2,9 @@
 
 `App.vue` 从共享 Task Store 的 `allTasks` 取得响应式任务列表，传给 `DashboardView.vue`。任务总数、完成总数和逾期数使用真实任务；Dashboard 不维护第二份任务列表。
 
-共享 `Task` 目前没有 `completedAt`，Store 也没有完成事件记录。因此已完成任务计入完成总数，但今日、周/月、热力图和历史记录中的任务完成数只接受有效的 `completedAt`。`updatedAt` 不代表完成时间。待任务模块提供完成时间或历史事件源后，才能显示这些按时间归档的真实任务统计。
+共享 `Task` 已有可选 `completedAt`，状态首次变为 done 时写入、撤销完成清除、再次完成覆盖。今日、周/月、热力图和历史记录中的任务完成数按有效的 `completedAt` 归档；`updatedAt` 不代表完成时间。已完成但缺完成时间的旧任务计入完成总数，按日统计显示为“—”。
 
-专注模块目前没有共享记录源。`demoData.ts` 仅生成模拟专注记录，页面顶部、专注指标和历史记录均标明模拟属性。接入专注记录源时，在入口替换 `focusSessions` 并关闭 `focusDemo` 标识。
+专注数据已接入真实记录源：`App.vue` 把 `focusStore.dashboardSessions` 传给 `focusSessions`，`focusDemo: false`，页面不再显示模拟标识。每条 `FocusSession` 为 `{ id, finishedAt, durationMinutes }`，`finishedAt` 是 ISO 8601 字符串，按完成时的本地日期归档。`demoData.ts` 保留仅用于需要模拟数据的场景。
 
 统计按浏览器本地日期归档；本周从周一开始，本月从 1 日开始，热力图展示最近 84 天。计算集中在 `metrics.ts`，不写入共享数据。
 

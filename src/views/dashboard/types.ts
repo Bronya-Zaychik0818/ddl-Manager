@@ -8,6 +8,6 @@ export interface DashboardTask extends Pick<Task, 'id' | 'title' | 'status' | 'c
 
 export interface FocusSession {
   id: string
-  startedAt: string
+  finishedAt: string
   durationMinutes: number
 }

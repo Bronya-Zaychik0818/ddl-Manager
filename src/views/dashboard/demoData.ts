@@ -8,7 +8,7 @@ export function createDemoFocusSessions(now = new Date()): FocusSession[] {
   }
   const focusSessions: FocusSession[] = Array.from({ length: 20 }, (_, index) => ({
     id: `demo-focus-${index}`,
-    startedAt: at(index * 2, 8 + index % 7),
+    finishedAt: at(index * 2, 8 + index % 7),
     durationMinutes: [25, 40, 50, 30, 60][index % 5]!,
   }))
   return focusSessions
