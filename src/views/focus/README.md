@@ -8,7 +8,7 @@
 
 Dashboard 通过 props 接收 `focusSessions: FocusSession[]`，结构为 `{ id, startedAt, durationMinutes }`，`startedAt` 是 ISO 8601 字符串。本模块提供现成的 `focusStore.dashboardSessions`，D 直接用即可。`startedAt` 用「完成时间 − 专注时长」反推开始时间，避免跨午夜的专注算错日期。
 
-接入时在 Dashboard 入口的 `src/App.vue` 改三行（接线层不在本模块内，由整合时负责路由的同学补上）：
+接入时在 Dashboard 入口的 `src/App.vue` 改三行：
 
 ```diff
 - import { createDemoFocusSessions } from './views/dashboard/demoData'
