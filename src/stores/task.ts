@@ -55,6 +55,11 @@ function normalizeTask(raw: Partial<Task>): Task {
       typeof raw.createdAt === 'string' && raw.createdAt ? raw.createdAt : timestamp,
     updatedAt:
       typeof raw.updatedAt === 'string' && raw.updatedAt ? raw.updatedAt : timestamp,
+    // 旧数据没有完成时间就保持 undefined，不拿 updatedAt 去猜
+    completedAt:
+      typeof raw.completedAt === 'string' && raw.completedAt
+        ? raw.completedAt
+        : undefined,
   }
 }
 
@@ -166,6 +171,15 @@ export const useTaskStore = defineStore('task', () => {
       next.priority = input.priority
     }
     if (input.status !== undefined) {
+      // 完成时间只在状态真正变化时维护：首次完成写入，
+      // 撤销完成时清除，再次完成覆盖成新的时间
+      if (input.status !== current.status) {
+        if (input.status === 'done') {
+          next.completedAt = nowIso()
+        } else {
+          delete next.completedAt
+        }
+      }
       next.status = input.status
     }
     if (input.dependencyIds !== undefined) {
@@ -221,6 +235,12 @@ export const useTaskStore = defineStore('task', () => {
     const nextStatus = STATUS_CYCLE[(currentIndex + 1) % STATUS_CYCLE.length] ?? 'todo'
 
     task.status = nextStatus
+    // 与 updateTask 保持同一套完成时间规则
+    if (nextStatus === 'done') {
+      task.completedAt = nowIso()
+    } else {
+      delete task.completedAt
+    }
     task.updatedAt = nowIso()
     persist()
   }

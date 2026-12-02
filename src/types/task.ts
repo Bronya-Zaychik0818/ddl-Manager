@@ -47,6 +47,13 @@ export interface Task {
   createdAt: string
   /** 最后更新时间，ISO 字符串，每次写操作都要更新 */
   updatedAt: string
+  /**
+   * 完成时间，ISO 字符串，可选。
+   * 只在状态首次变为 `done` 时由 Store 写入；从 `done` 改回未完成时清除；
+   * 再次完成会写入新的时间。旧数据里已完成但没有这个字段的，
+   * 保持 undefined，不要用 `updatedAt` 反推。
+   */
+  completedAt?: string
 }
 
 /**
