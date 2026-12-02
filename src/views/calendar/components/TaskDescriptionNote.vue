@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { Task } from '@/types/task'
-import notePaper from '../assets/task-note-v1.png'
+// 便签底图在公共 assets 下，原相对路径 ../assets 从 views/calendar/components 出发只到 views/calendar/assets
+import notePaper from '@/assets/task_clicked_note.png'
 
 const props = defineProps<{ task: Task }>()
 const emit = defineEmits<{ close: [] }>()
