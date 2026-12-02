@@ -27,6 +27,7 @@
 | `dependencyIds` | `string[]` | 是 | 前置任务 id，没有依赖就是 `[]` |
 | `createdAt` | `string` | 是 | 创建时间，ISO 字符串，由 Store 生成 |
 | `updatedAt` | `string` | 是 | 最后更新时间，每次写操作都会更新 |
+| `completedAt` | `string` | 否 | 完成时间，只在状态变为 `done` 时由 Store 写入，撤销完成时清除 |
 
 ### 输入类型
 
@@ -75,7 +76,7 @@
 | --- | --- | --- | --- |
 | `initialize()` | `void` | 否（只读） | 应用启动时调用一次，`src/main.ts` 已经调了，别处不用再调 |
 | `addTask(input)` | `Task` | 是 | 新建，返回完整对象 |
-| `updateTask(id, input)` | `void` | 是 | 改部分字段，**找不到任务会抛错** |
+| `updateTask(id, input)` | `void` | 是 | 改部分字段，**找不到任务会抛错**；`status` 变 `done` 时自动写 `completedAt`，撤销时清除 |
 | `deleteTask(id)` | `void` | 是 | 删除，并清理其他任务指向它的依赖，**找不到会抛错** |
 | `toggleTaskStatus(id)` | `void` | 是 | 三态循环：`todo → in-progress → done → todo`，**找不到会抛错** |
 | `getTaskById(id)` | `Task \| undefined` | 否 | 按 id 查单条 |
@@ -191,7 +192,7 @@ const result = store.filterTasks({
 
 | 事项 | 现状 | 影响 |
 | --- | --- | --- |
-| 没有 `completedAt` 字段 | `Task` 只有 `createdAt` / `updatedAt` | 统计页无法按“哪一天完成”精确统计，只能用当前状态估算。要加字段需同步全员 |
+| 旧任务没有 `completedAt` | 该字段 2026-12-02 才加，之前完成的任务没有值 | 这类任务仍算进「已完成总数」，但按日期统计时应显示“数据不足”，**不要用 `updatedAt` 反推完成日期** |
 | 删除任务不弹确认 | 确认框在页面层（`TaskView.vue` 用 `window.confirm`） | 其他模块调 `deleteTask()` 前请自己做确认 |
 | 依赖只展示、不强制 | 前置任务未完成时仍可勾选完成 | 需要“阻塞”语义的模块自己判断 |
 | `updateTask` 找不到任务抛错 | 不是静默失败 | 调用方必须 `try/catch` 或先 `getTaskById()` 判断 |
@@ -201,3 +202,4 @@ const result = store.filterTasks({
 ## 八、变更记录
 
 - 2026-12-02：首版。覆盖阶段 2–5 的实际实现，补 `completedAt`、`taskBridge` 两个待议项。
+- 2026-12-02：新增可选字段 `completedAt`。状态变为 `done` 时由 Store 写入，撤销完成时清除，再次完成写入新时间；旧任务保持 `undefined`，统计侧不要拿 `updatedAt` 猜。使用 `completedAt` 的模块需要重新 `npm run build` 并检查按日统计口径。
