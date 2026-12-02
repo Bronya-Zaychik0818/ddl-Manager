@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // C 模块：专注计时与宠物（首页/路由由 A 负责，本组件仅提供专注视图）
 import { ref, computed, onUnmounted } from 'vue'
+import { storeToRefs } from 'pinia'
 import PetFigure from './components/PetFigure.vue'
 import BadgeIcon from './components/BadgeIcon.vue'
 import BadgeWallView from './BadgeWallView.vue'
@@ -10,11 +11,15 @@ import type { PetKey } from './types'
 import { ensurePinia } from './ensurePinia'
 import { useFocusStore } from './focusStore'
 import { playChime } from './chime'
-import { loadFocusTasks, type FocusTaskOption } from './taskBridge'
+import { useTaskStore } from '@/stores/task'
 
 // store 的 pinia 实例在 useFocusStore() 调用时才需要，故先 ensure 再取用
 ensurePinia()
 const store = useFocusStore()
+
+// 任务列表直接读 A 的响应式 Task Store（main.ts 已全局 initialize），任务页改动即时联动
+const taskStore = useTaskStore()
+const { allTasks } = storeToRefs(taskStore)
 
 // 视图切换：专注页 / 徽章墙 / 专注记录（内嵌，不依赖 A 的路由）
 type View = 'focus' | 'badges' | 'records'
@@ -24,18 +29,10 @@ function goto(v: View): void {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-// ---- 关联任务（只读 A 的任务数据，不依赖 A 的 store 文件） ----
-const tasks = ref<FocusTaskOption[]>(loadFocusTasks())
+// ---- 关联任务（读 A 的响应式 Task Store，任务页改动即时联动） ----
 const selectedTaskId = ref<string>('')
-const selectedTask = computed(() => tasks.value.find((t) => t.id === selectedTaskId.value))
-
-function refreshTasks(): void {
-  tasks.value = loadFocusTasks()
-  // 当前选中项若已不存在（任务被删/改），清空选择，避免记录关联到无效任务
-  if (selectedTaskId.value && !tasks.value.some((t) => t.id === selectedTaskId.value)) {
-    selectedTaskId.value = ''
-  }
-}
+// 选中项被删掉时 selectedTask 为 undefined，完成时自动不关联
+const selectedTask = computed(() => allTasks.value.find((t) => t.id === selectedTaskId.value))
 
 // ---- 计时器状态 ----
 const PRESETS = [25, 45, 60]
@@ -156,17 +153,16 @@ function showToast(): void {
 // ---- 页面展示用派生数据 ----
 // 状态栏：专注中 / 空闲中
 const statusText = computed(() => (running.value ? '专注中' : '空闲中'))
-// 今日专注分钟：按本地日期从记录里聚合 startedAt（完成时间 − 时长）
+// 今日专注分钟：按完成时间的本地日期聚合记录
 const todayMinutes = computed(() => {
   const today = new Date().toDateString()
   return store.records.reduce((sum, r) => {
-    const start = new Date(r.finishedAt - r.minutes * 60_000)
-    return start.toDateString() === today ? sum + r.minutes : sum
+    return new Date(r.finishedAt).toDateString() === today ? sum + r.minutes : sum
   }, 0)
 })
 const todaySessions = computed(() => {
   const today = new Date().toDateString()
-  return store.records.filter((r) => new Date(r.finishedAt - r.minutes * 60_000).toDateString() === today).length
+  return store.records.filter((r) => new Date(r.finishedAt).toDateString() === today).length
 })
 // 记录卡：最近 3 条，供首页预览
 const recentRecords = computed(() => store.records.slice(0, 3))
@@ -272,12 +268,12 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
           </div>
         </div>
         <div class="card">
-          <div class="tp-head"><h3>这次专注做什么？</h3><button type="button" class="tp-refresh" @click="refreshTasks">刷新任务</button></div>
-          <div v-if="tasks.length === 0" class="tp-empty">暂无任务可选，直接专注也可以～ 在「任务」页添加后，回来点刷新就能关联了。</div>
+          <div class="tp-head"><h3>这次专注做什么？</h3></div>
+          <div v-if="allTasks.length === 0" class="tp-empty">暂无任务可选，直接专注也可以～ 在「任务」页添加后就能在这里关联了。</div>
           <div v-else class="tp-list">
             <button type="button" class="tp-item" :class="{ on: selectedTaskId === '' }" @click="selectedTaskId = ''">不关联任务</button>
             <button
-              v-for="t in tasks"
+              v-for="t in allTasks"
               :key="t.id"
               type="button"
               class="tp-item"
@@ -393,7 +389,6 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 /* 任务 */
 .tp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
 .tp-head h3{margin:0;}
-.tp-refresh{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:inherit;}
 .tp-empty{font-size:12px;color:#9a95a3;line-height:1.6;}
 .tp-list{display:flex;flex-wrap:wrap;gap:9px;max-height:132px;overflow-y:auto;}
 .tp-item{border:1px solid var(--border);background:#fff;border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text-h);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit;}

@@ -26,19 +26,9 @@ function load(): FocusSnapshot {
       const totalMinutes = typeof parsed.totalMinutes === 'number' && parsed.totalMinutes >= 0 ? parsed.totalMinutes : 0
       const sessions = typeof parsed.sessions === 'number' && parsed.sessions >= 0 ? parsed.sessions : 0
 
-      let records: FocusRecord[] = Array.isArray(parsed.records) ? parsed.records : []
-      // 旧数据迁移：早期版本只存了统计、没有明细。若有轮数却无记录，
-      // 用统计补生成一条"历史记录"（时间标记为当时，宠物按当前，标注 legacy），
-      // 让统计与列表自洽；之后每轮新专注都会正常记账。
-      if (records.length === 0 && sessions > 0) {
-        records = [{
-          id: `legacy-${sessions}-${totalMinutes}`,
-          minutes: totalMinutes,
-          petKey,
-          finishedAt: Date.now(),
-          legacy: true,
-        }]
-      }
+      const records: FocusRecord[] = Array.isArray(parsed.records) ? parsed.records : []
+      // 旧版只存统计、没有明细的记录不再补生成假历史；保留累计分钟数和轮数，
+      // 只有带明确完成时间的明细才进入统计与每日聚合。
       return { petKey, xp, totalMinutes, sessions, records }
     }
   } catch {
