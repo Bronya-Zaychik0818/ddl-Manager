@@ -23,4 +23,4 @@ Dashboard 通过 props 接收 `focusSessions: FocusSession[]`，结构为 `{ id,
 
 第三行是 `<component :is="Component" v-bind="...">` 里的 v-bind 对象；改完 `focusDemo: false`，"模拟数据"角标自动消失。
 
-三个页面对齐公共样式：浅灰底卡片 + 浅灰细边框，低饱和紫 `#8b5cf6` 只作点缀，深色模式下同样可读。
+UI 对齐公共样式，深色模式下同样可读。
