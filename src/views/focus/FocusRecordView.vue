@@ -84,10 +84,10 @@ function formatTime(ts: number): string {
 </template>
 
 <style scoped>
-/* 对齐 A/D 公共样式：浅灰卡片 + 细边框，低饱和紫点缀 */
+/* 对齐 A/D 公共样式：浅灰卡片 + 细边框，橙色点缀 */
 .records {
-  --text:#6b6375; --text-h:#08060d; --surface:#f7f7f9; --card:#f7f7f9;
-  --border:#e3e2e5; --accent:#8b5cf6; --accent-bg:rgba(139,92,246,.08);
+  --text:#6d5f57; --text-h:#1f140d; --surface:#fdf7f2; --card:#fdf7f2;
+  --border:#efe2d7; --accent:#e8590c; --accent-bg:rgba(232,89,12,.08);
   font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--text); font-size: 14px; line-height: 1.6;
   background: #fff; border-radius: 12px; padding: 24px; box-sizing: border-box;
@@ -114,5 +114,5 @@ function formatTime(ts: number): string {
 .taskline { font-size: 11px; color: var(--accent); margin-top: 3px; font-weight: 600; }
 .meta { font-size: 11px; color: var(--text); margin-top: 3px; }
 .xp { font-size: 11px; font-weight: 600; color: #2f9e7d; white-space: nowrap; }
-.hint { display:flex;align-items:flex-start;gap:10px;background:linear-gradient(90deg,rgba(139,92,246,.12),rgba(139,92,246,.03));border-left:4px solid var(--accent);border-radius:8px;padding:11px 14px;font-size:13px;color:#57437a;font-weight:500;line-height:1.55;margin-top:20px; }
+.hint { display:flex;align-items:flex-start;gap:10px;background:linear-gradient(90deg,rgba(232,89,12,.12),rgba(232,89,12,.03));border-left:4px solid var(--accent);border-radius:8px;padding:11px 14px;font-size:13px;color:#7a4a2e;font-weight:500;line-height:1.55;margin-top:20px; }
 </style>

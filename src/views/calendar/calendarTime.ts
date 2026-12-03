@@ -10,8 +10,8 @@ export const PERIODS = [
 
 export const HIGHLIGHTS: { id: HighlightColor; name: string; wash: string; edge: string }[] = [
   { id: 'mint', name: '薄荷', wash: '#c9f2df', edge: '#a7d8c0' },
-  { id: 'sky', name: '晴空', wash: '#cfe8ff', edge: '#accfe9' },
-  { id: 'lilac', name: '丁香', wash: '#e4d7fc', edge: '#c9b6e9' },
+  { id: 'sky', name: '晴空', wash: '#f6dfc4', edge: '#e0bc94' },
+  { id: 'lilac', name: '暖砂', wash: '#efe0d0', edge: '#d3b99f' },
   { id: 'rose', name: '樱粉', wash: '#ffd5e6', edge: '#eab6cb' },
   { id: 'peach', name: '蜜桃', wash: '#ffe0c8', edge: '#ebc4a6' },
   { id: 'lime', name: '青柠', wash: '#e6f3b7', edge: '#c7db92' },

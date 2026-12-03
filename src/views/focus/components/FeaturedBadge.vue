@@ -3,7 +3,7 @@
 const props = defineProps<{
   color?: string
 }>()
-const DEFAULT_COLOR = '#9B6FB0'
+const DEFAULT_COLOR = '#C2703E'
 </script>
 
 <template>

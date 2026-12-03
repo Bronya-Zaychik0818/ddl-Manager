@@ -51,11 +51,11 @@ onBeforeUnmount(() => dialog.value?.close())
 </template>
 
 <style scoped>
-.delete-task-dialog { box-sizing: border-box; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 3px solid #0642ca; border-top-color: #2789ff; border-right-color: #002c9c; border-bottom-color: #002c9c; border-radius: 9px 9px 0 0; background: #eeedda; color: #171717; color-scheme: light; box-shadow: inset 1px 0 #91baff, inset -1px -1px #82a8f3, 2px 3px 0 #12295740; font-family: Tahoma, 'Microsoft YaHei', sans-serif; }
+.delete-task-dialog { box-sizing: border-box; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 3px solid #7a3a10; border-top-color: #e8590c; border-right-color: #7a3a10; border-bottom-color: #7a3a10; border-radius: 9px 9px 0 0; background: #eeedda; color: #171717; color-scheme: light; box-shadow: inset 1px 0 #f6c89a, inset -1px -1px #f0b27a, 2px 3px 0 #12295740; font-family: Tahoma, 'Microsoft YaHei', sans-serif; }
 .delete-task-dialog::backdrop { background: #23334433; }
 :global(body:has(.delete-task-dialog[open])) { overflow: hidden; }
-.delete-window-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; box-sizing: border-box; padding: 5px 7px 7px 10px; background: linear-gradient(#3699ff 0%, #0873f9 12%, #0059ee 48%, #0055e5 85%, #003bc4 100%); border-bottom: 2px solid #1863de; color: #fff; font-size: 20px; line-height: 26px; font-weight: 700; text-shadow: 1px 2px #003397; }
-.delete-window-close { display: grid; place-items: center; flex: none; width: 32px; height: 34px; padding: 0; border: 2px solid #ffe6d6; border-radius: 5px; background: linear-gradient(135deg, #ffb58e, #ef7045 35%, #d5411a 75%, #c83110); box-shadow: inset 1px 1px #ffc4a8, inset -1px -1px #a73719, 0 0 1px 1px #1546a7; color: #fff; cursor: pointer; }
+.delete-window-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; box-sizing: border-box; padding: 5px 7px 7px 10px; background: linear-gradient(#ea6a1f 0%, #e8590c 12%, #c2410c 48%, #b7410e 85%, #8a4b1f 100%); border-bottom: 2px solid #c2410c; color: #fff; font-size: 20px; line-height: 26px; font-weight: 700; text-shadow: 1px 2px #6b3410; }
+.delete-window-close { display: grid; place-items: center; flex: none; width: 32px; height: 34px; padding: 0; border: 2px solid #ffe6d6; border-radius: 5px; background: linear-gradient(135deg, #ffb58e, #ef7045 35%, #d5411a 75%, #c83110); box-shadow: inset 1px 1px #ffc4a8, inset -1px -1px #a73719, 0 0 1px 1px #8a4b1f; color: #fff; cursor: pointer; }
 .delete-window-close svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
 .delete-window-body { display: flex; align-items: flex-start; gap: 24px; padding: 26px 22px 24px; }
 .delete-window-symbol { flex: none; width: 56px; height: 56px; filter: drop-shadow(2px 2px 1px #655f5370); }
@@ -65,9 +65,9 @@ onBeforeUnmount(() => dialog.value?.close())
 .delete-task-name { max-height: 100px; overflow: auto; color: #252525; font-size: 14px; line-height: 22px; }
 #delete-task-detail { margin-top: 8px; color: #5b594f; font-size: 12px; line-height: 20px; }
 .delete-window-actions { display: flex; justify-content: center; gap: 20px; padding: 0 20px 26px; }
-.delete-window-actions button { min-width: 110px; min-height: 36px; padding: 4px 16px; border: 1px solid #245b89; border-radius: 4px; background: linear-gradient(#fff, #f5f7f2 55%, #e3e8e7); box-shadow: inset 0 0 0 2px #b3d8ed, inset 0 0 0 3px #fff, 0 1px 2px #7e807c; color: #171717; font: inherit; font-size: 14px; cursor: pointer; }
+.delete-window-actions button { min-width: 110px; min-height: 36px; padding: 4px 16px; border: 1px solid #8a4b1f; border-radius: 4px; background: linear-gradient(#fff, #f5f7f2 55%, #e3e8e7); box-shadow: inset 0 0 0 2px #e6c8ac, inset 0 0 0 3px #fff, 0 1px 2px #7e807c; color: #171717; font: inherit; font-size: 14px; cursor: pointer; }
 .delete-window-actions button:hover { box-shadow: inset 0 0 0 2px #edc36c, inset 0 0 0 3px #fff, 0 1px 2px #7e807c; }
-.delete-window-actions button:active { background: #e0e6e9; box-shadow: inset 1px 2px 3px #8c9da9; }
+.delete-window-actions button:active { background: #e8ded6; box-shadow: inset 1px 2px 3px #8c7a6c; }
 .delete-window-close:active { background: #c84321; box-shadow: inset 1px 2px 3px #8f301a; }
 .delete-task-dialog button:focus-visible { outline: 1px dashed #242424; outline-offset: -5px; }
 @media (max-width: 420px) { .delete-window-bar { font-size: 17px; gap: 8px; } .delete-window-body { gap: 16px; padding: 24px 14px; } .delete-window-symbol { width: 44px; height: 48px; } .delete-window-actions { gap: 16px; padding: 0 12px 24px; } }

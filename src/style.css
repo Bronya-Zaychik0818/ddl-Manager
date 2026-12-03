@@ -1,12 +1,15 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
+  /* 橙白主题：暖灰文字 + 白色底 + 橙色强调 */
+  --text: #6d5f57;
+  --text-h: #1f140d;
   --bg: #ffffff;
-  --surface: #f7f7f9;
-  --border: #e5e4e7;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
+  --surface: #fdf7f2;
+  --border: #efe2d7;
+  --accent: #e8590c;
+  --accent-strong: #b7410e;
+  --accent-soft: #fff1e6;
+  --accent-bg: rgba(232, 89, 12, 0.1);
+  --accent-border: rgba(232, 89, 12, 0.45);
 
   --sans: system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto,
     sans-serif;
@@ -25,14 +28,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --surface: #1d1e26;
-    --border: #2e303a;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
+    --text: #d8b9a4;
+    --text-h: #fff3ea;
+    --bg: #17110d;
+    --surface: #211812;
+    --border: #3a2a1f;
+    --accent: #fb923c;
+    --accent-strong: #fdba74;
+    --accent-soft: #2a1c13;
+    --accent-bg: rgba(251, 146, 60, 0.15);
+    --accent-border: rgba(251, 146, 60, 0.5);
   }
 }
 
