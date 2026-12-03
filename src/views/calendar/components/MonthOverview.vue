@@ -123,22 +123,22 @@ onMounted(() => dialog.value?.showModal())
 </template>
 
 <style scoped>
-.month-overview { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 1px solid #e3ecf3; border-radius: 20px; background: #ffffff; color: #242424; box-shadow: 0 16px 64px #354b6026; color-scheme: light; font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: auto; }
+.month-overview { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 1px solid #f0e2d5; border-radius: 20px; background: #ffffff; color: #242424; box-shadow: 0 16px 64px #354b6026; color-scheme: light; font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: auto; }
 .month-overview::backdrop { background: #354b6033; }
 :global(body:has(.month-overview[open])) { overflow: hidden; }
 .month-paper { padding: 28px 24px 24px; }
 .month-paper__header { position: relative; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 32px 24px; }
 .month-paper__header h2 { margin: 0; color: #242424; font-size: 22px; font-weight: 500; line-height: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .month-button { display: flex; width: 32px; height: 32px; flex: none; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 8px; background: transparent; color: #555555; cursor: pointer; }
-.month-button:hover { background: #f2f8fd; }
-.month-button:focus-visible { outline: 2px solid #6d96b5; outline-offset: 2px; }
+.month-button:hover { background: #fdf6ef; }
+.month-button:focus-visible { outline: 2px solid #e8590c; outline-offset: 2px; }
 .month-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .month-button--close { position: absolute; top: -12px; right: -12px; }
 .month-grid__weekdays, .month-grid__dates { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-.month-grid__weekdays { padding-bottom: 12px; border-bottom: 1px solid #e9eff4; text-align: center; color: #666666; font-size: 13px; }
+.month-grid__weekdays { padding-bottom: 12px; border-bottom: 1px solid #f2e7dc; text-align: center; color: #666666; font-size: 13px; }
 .month-day { display: flex; min-height: 76px; align-items: center; justify-content: flex-start; flex-direction: column; gap: 4px; padding: 8px 0 4px; box-sizing: border-box; }
 .month-day__number { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; font-size: 15px; line-height: 20px; font-variant-numeric: tabular-nums; }
-.month-day--today .month-day__number { border-radius: 50%; background: #edf5fc; color: #444444; }
+.month-day--today .month-day__number { border-radius: 50%; background: #fbf1e8; color: #444444; }
 .month-day__marks { display: flex; align-items: center; justify-content: center; gap: 0; min-height: 28px; }
 .month-deadline { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; color: #c74653; font-family: 'Segoe Print', 'Comic Sans MS', cursive; font-size: 30px; font-weight: 700; line-height: 28px; }
 .month-day :deep(.hand-mark) { width: 32px; height: 28px; }

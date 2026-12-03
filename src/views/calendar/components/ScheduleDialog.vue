@@ -99,22 +99,22 @@ onMounted(() => dialog.value?.showModal())
 </template>
 
 <style scoped>
-.schedule-dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; margin: auto; border: 1px solid #e3ecf3; border-radius: 18px; background: #fff; color: #242424; box-shadow: 0 20px 64px #354b6026; color-scheme: light; font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: auto; }
+.schedule-dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; margin: auto; border: 1px solid #f0e2d5; border-radius: 18px; background: #fff; color: #242424; box-shadow: 0 20px 64px #354b6026; color-scheme: light; font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: auto; }
 .schedule-dialog::backdrop { background: #354b6033; }
 :global(body:has(.schedule-dialog[open])) { overflow: hidden; }
 .schedule-form { padding: 28px; }
 .schedule-form__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
 .schedule-form__header h2 { margin: 0; color: #242424; font-size: 20px; line-height: 28px; font-weight: 500; }
 .schedule-form__header p { margin: 8px 0 0; font-size: 14px; color: #565656; line-height: 22px; overflow-wrap: anywhere; }
-.dialog-close { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: #f8fbff; color: #666666; cursor: pointer; }
+.dialog-close { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: #fffaf5; color: #666666; cursor: pointer; }
 .dialog-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .range-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { margin-bottom: 12px; padding: 0; font-size: 14px; font-weight: 500; }
 .range-fields label { display: block; margin-top: 8px; }
 .range-fields label > span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-.range-fields input { box-sizing: border-box; width: 100%; min-width: 0; height: 44px; padding: 8px 10px; border: 1px solid #e0ebf3; border-radius: 8px; background: #ffffff; color: #242424; font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; }
-.range-fields input:focus-visible { outline: 2px solid #7ba4c3; outline-offset: 2px; }
+.range-fields input { box-sizing: border-box; width: 100%; min-width: 0; height: 44px; padding: 8px 10px; border: 1px solid #f5e8dc; border-radius: 8px; background: #ffffff; color: #242424; font: inherit; font-size: 14px; font-variant-numeric: tabular-nums; }
+.range-fields input:focus-visible { outline: 2px solid #c08a5e; outline-offset: 2px; }
 .range-duration { margin: 16px 0 6px; color: #555555; font-size: 14px; }
 .range-tip { margin: 0; color: #737373; font-size: 12px; line-height: 20px; }
 .color-field { margin-top: 24px; }
@@ -122,16 +122,16 @@ legend { margin-bottom: 12px; padding: 0; font-size: 14px; font-weight: 500; }
 .color-option { position: relative; display: grid; place-items: center; min-height: 44px; cursor: pointer; }
 .color-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .color-option__swatch { display: grid; place-items: center; width: 40px; height: 36px; border: 1px solid; border-radius: 7px 9px 8px 6px; color: #3e3e3e; }
-.color-option input:focus-visible + span { outline: 2px solid #7ba4c3; outline-offset: 3px; }
+.color-option input:focus-visible + span { outline: 2px solid #c08a5e; outline-offset: 3px; }
 .color-option svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .schedule-form__help { margin: 24px 0 0; font-size: 12px; line-height: 20px; color: #565656; }
 .schedule-form__error { margin: 12px 0 0; color: #a74760; font-size: 13px; }
-.schedule-form__footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e9eff4; }
+.schedule-form__footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #f2e7dc; }
 .schedule-form__footer > span { font-size: 12px; color: #565656; font-variant-numeric: tabular-nums; }
 .schedule-form__footer > div { display: flex; gap: 8px; margin-left: auto; }
-.dialog-secondary, .dialog-primary { padding: 9px 16px; border: 1px solid #e0ebf3; border-radius: 8px; background: #fff; color: #555555; font: inherit; font-size: 13px; line-height: 20px; cursor: pointer; }
-.dialog-primary { border-color: #bed5e7; background: #edf5fc; color: #424242; }
+.dialog-secondary, .dialog-primary { padding: 9px 16px; border: 1px solid #f5e8dc; border-radius: 8px; background: #fff; color: #555555; font: inherit; font-size: 13px; line-height: 20px; cursor: pointer; }
+.dialog-primary { border-color: #e0c6ad; background: #fbf1e8; color: #424242; }
 button:hover { filter: brightness(.98); }
-button:focus-visible { outline: 2px solid #7ba4c3; outline-offset: 3px; }
+button:focus-visible { outline: 2px solid #c08a5e; outline-offset: 3px; }
 @media (max-width: 480px) { .schedule-form { padding: 24px 20px; } .range-fields { gap: 12px; } .color-options { gap: 6px; } }
 </style>

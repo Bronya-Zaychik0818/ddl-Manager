@@ -13,7 +13,7 @@ export const BADGES: BadgeDef[] = [
   { key: 'learn', name: '学习学徒', cond: '累计专注 30 分钟', need: 30, color: '#C9A227' },
   { key: 'achieve', name: '专注达人', cond: '经验达到 60', need: 60, color: '#6E9E7C' },
   { key: 'star', name: '闪耀之星', cond: '经验达到 100', need: 100, color: '#4E86B8' },
-  { key: 'featured', name: '学习先锋', cond: '经验达到 150', need: 150, color: '#9B6FB0' },
+  { key: 'featured', name: '学习先锋', cond: '经验达到 150', need: 150, color: '#C2703E' },
   { key: 'owner', name: '专注大师', cond: '经验达到 220', need: 220, color: '#C25B6B' },
 ]
 

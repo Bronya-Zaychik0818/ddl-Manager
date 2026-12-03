@@ -130,16 +130,16 @@ function deadlineLabel(key: string): string {
 </template>
 
 <style scoped>
-.week-sheet { height: var(--planner-height); min-width: 0; overflow: auto; border: 1px solid var(--paper-line); border-radius: 14px; background: var(--paper); box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #d5e4ef #ffffff; overscroll-behavior: contain; }
+.week-sheet { height: var(--planner-height); min-width: 0; overflow: auto; border: 1px solid var(--paper-line); border-radius: 14px; background: var(--paper); box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #e8d5c4 #ffffff; overscroll-behavior: contain; }
 .week-sheet__scroll { min-width: calc(80px + var(--day-count) * var(--day-width)); }
 .week-head, .planner-grid { display: grid; grid-template-columns: 80px repeat(var(--day-count), var(--day-width)); }
-.week-head { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--paper-line); background: #f7fbff; }
+.week-head { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--paper-line); background: #fffaf5; }
 .week-head__corner, .day-head { min-height: 56px; box-sizing: border-box; }
 .week-head__corner { display: flex; align-items: center; justify-content: center; color: var(--ink-muted); font-size: 12px; }
 .day-head { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 12px; border-inline-start: 1px solid var(--paper-line); text-align: center; }
 .day-head__weekday { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--ink-muted); font-size: 12px; line-height: 16px; }
 .day-head strong { color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; font-weight: 500; line-height: 20px; }
-.day-head--today { background: #edf5fc; box-shadow: inset 0 -2px #bfd7e9; }
+.day-head--today { background: #fbf1e8; box-shadow: inset 0 -2px #e4c8ac; }
 .day-head--today .day-head__weekday { color: #505050; }
 .day-head__deadline-mark { color: #c74653; font-family: 'Segoe Print', 'Comic Sans MS', cursive; font-size: 19px; font-weight: 700; line-height: 16px; }
 .day-head--deadline::after, .deadline-line { position: absolute; z-index: 3; top: 0; right: 2px; bottom: 0; width: 2px; background: #d35460; pointer-events: none; }
@@ -155,10 +155,10 @@ function deadlineLabel(key: string): string {
 .period-slot { border-bottom: 1px solid var(--paper-line); background: #fff; transition: background 140ms ease-out; }
 .period-slot:nth-child(even) { background: #ffffff; }
 .period-slot--today, .period-slot--today:nth-child(even) { background: #ffffff; }
-.period-slot--target, .period-slot--target:nth-child(even) { background: #ffffff; box-shadow: inset 0 0 0 2px #a0c7e2; }
+.period-slot--target, .period-slot--target:nth-child(even) { background: #ffffff; box-shadow: inset 0 0 0 2px #d6a97f; }
 .schedule-card { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; margin: 0; padding: 8px; box-sizing: border-box; overflow: hidden; border: 1px solid var(--task-edge); border-radius: 7px 10px 8px 9px; background: var(--task-wash); color: #333333; text-align: left; font: inherit; cursor: pointer; transition: box-shadow 160ms ease-out; }
 .schedule-card:hover { box-shadow: 0 2px 8px #41586a1c; }
-.schedule-card:focus-visible { outline: 2px solid #6d96b5; outline-offset: 1px; }
+.schedule-card:focus-visible { outline: 2px solid #e8590c; outline-offset: 1px; }
 .schedule-card--from-previous { border-top-style: dashed; border-top-left-radius: 3px; border-top-right-radius: 3px; }
 .schedule-card--to-next { border-bottom-style: dashed; border-bottom-left-radius: 3px; border-bottom-right-radius: 3px; }
 .schedule-card__copy { display: block; min-width: 0; }
