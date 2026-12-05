@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { dateKey } from './metrics'
 import { useReviewNoteStore } from '@/stores/reviewNote'
@@ -16,6 +16,7 @@ const rangeStart = ref('')
 const rangeEnd = ref('')
 const editingId = ref<string | null>(null)
 const title = ref('')
+const titleInput = ref<HTMLInputElement | null>(null)
 const body = ref('')
 const noteDate = ref(todayKey)
 const savedDraft = ref({ title: '', body: '', date: todayKey })
@@ -58,6 +59,7 @@ function useDraft(next: { title: string; body: string; date: string }, id: strin
 function newNote(): void {
   if (!confirmDiscard()) return
   useDraft({ title: '', body: '', date: props.selectedDate ?? todayKey }, null)
+  nextTick(() => titleInput.value?.focus())
 }
 function editNote(note: ReviewNote): void {
   if (editingId.value === note.id || !confirmDiscard()) return
@@ -74,6 +76,7 @@ function saveNote(): void {
     if (editingId.value) store.updateNote(editingId.value, input)
     else store.addNote(input)
     useDraft({ title: '', body: '', date: props.selectedDate ?? todayKey }, null)
+    nextTick(() => titleInput.value?.focus())
     message.value = '笔记已保存到当前浏览器。'
   } catch (cause) {
     error.value = cause instanceof Error ? cause.message : '保存失败，请重试。'
@@ -133,7 +136,7 @@ onBeforeRouteLeave(() => confirmDiscard())
         <div class="notes-editor-head"><h3>{{ editingId ? '编辑笔记' : '新笔记' }}</h3><span v-if="dirty" class="badge">未保存</span></div>
         <p v-if="editingId && !filteredNotes.some(note => note.id === editingId)" class="notes-hint">正在编辑的笔记不在当前筛选结果中，草稿已保留。</p>
         <label class="field">归属日期<input v-model="noteDate" type="date" required /></label>
-        <label class="field">标题<input v-model="title" type="text" maxlength="120" required placeholder="写下复盘主题" /></label>
+        <label class="field">标题<input ref="titleInput" v-model="title" type="text" maxlength="120" required placeholder="写下复盘主题" /></label>
         <label class="field">正文<textarea v-model="body" rows="7" required placeholder="记录进展、问题和下一步"></textarea></label>
         <p v-if="selectedNote" class="notes-meta">创建：{{ new Date(selectedNote.createdAt).toLocaleString('zh-CN') }} · 更新：{{ new Date(selectedNote.updatedAt).toLocaleString('zh-CN') }}</p>
         <p v-if="error" class="form-error" role="alert">{{ error }}</p>
