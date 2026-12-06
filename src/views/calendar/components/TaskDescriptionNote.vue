@@ -47,7 +47,7 @@ onMounted(() => dialog.value?.showModal())
 .task-note { position: relative; width: 100%; aspect-ratio: 1270 / 1239; overflow: hidden; }
 .task-note__paper { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; transform: rotate(8deg); transform-origin: center; filter: drop-shadow(0 12px 18px #52652c24); }
 .task-note__text { position: absolute; top: 22%; right: 20%; bottom: 20%; left: 20%; overflow-y: auto; overscroll-behavior: contain; padding: 2px 8px 8px 2px; scrollbar-width: thin; scrollbar-color: #b59c4b transparent; }
-.task-note__text:focus-visible { outline: 2px solid #b59835; outline-offset: 4px; }
+.task-note__text:focus-visible { outline: 2px solid #b59835; outline-offset: -2px; }
 .task-note__text h2 { margin: 0 0 16px; color: #222222; font-size: 20px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
 .task-note__text p { margin: 0; font-size: 15px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
 .task-note__empty { color: #666666; }

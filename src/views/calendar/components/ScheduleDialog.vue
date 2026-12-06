@@ -122,7 +122,7 @@ legend { margin-bottom: 12px; padding: 0; font-size: 14px; font-weight: 500; }
 .color-option { position: relative; display: grid; place-items: center; min-height: 44px; cursor: pointer; }
 .color-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .color-option__swatch { display: grid; place-items: center; width: 40px; height: 36px; border: 1px solid; border-radius: 7px 9px 8px 6px; color: #3e3e3e; }
-.color-option input:focus-visible + span { outline: 2px solid #c08a5e; outline-offset: 3px; }
+.color-option input:focus-visible + span { outline: 2px solid #c08a5e; outline-offset: -2px; }
 .color-option svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .schedule-form__help { margin: 24px 0 0; font-size: 12px; line-height: 20px; color: #565656; }
 .schedule-form__error { margin: 12px 0 0; color: #a74760; font-size: 13px; }

@@ -86,11 +86,10 @@ function formatTime(ts: number): string {
 <style scoped>
 /* 对齐 A/D 公共样式：浅灰卡片 + 细边框，橙色点缀 */
 .records {
-  --text:#6d5f57; --text-h:#1f140d; --surface:#fdf7f2; --card:#fdf7f2;
-  --border:#efe2d7; --accent:#e8590c; --accent-bg:rgba(232,89,12,.08);
+  --card: var(--bg);
   font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--text); font-size: 14px; line-height: 1.6;
-  background: #fff; border-radius: 12px; padding: 24px; box-sizing: border-box;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; box-sizing: border-box;
 }
 .records *{box-sizing:border-box;}
 .back { background: none; border: none; color: var(--text); font-size: 13px; cursor: pointer; padding: 0 0 6px; font-family: inherit; }
@@ -114,5 +113,8 @@ function formatTime(ts: number): string {
 .taskline { font-size: 11px; color: var(--accent); margin-top: 3px; font-weight: 600; }
 .meta { font-size: 11px; color: var(--text); margin-top: 3px; }
 .xp { font-size: 11px; font-weight: 600; color: #2f9e7d; white-space: nowrap; }
-.hint { display:flex;align-items:flex-start;gap:10px;background:linear-gradient(90deg,rgba(232,89,12,.12),rgba(232,89,12,.03));border-left:4px solid var(--accent);border-radius:8px;padding:11px 14px;font-size:13px;color:#7a4a2e;font-weight:500;line-height:1.55;margin-top:20px; }
+.hint { display:flex;align-items:flex-start;gap:10px;background:var(--accent-bg);border-left:4px solid var(--accent);border-radius:8px;padding:11px 14px;font-size:13px;color:var(--text-h);font-weight:500;line-height:1.55;margin-top:20px; }
+.title { font-family: 'STSong', 'Songti SC', 'SimSun', serif; font-size: 30px; }
+.stat, .empty, .row { background: var(--card); border-radius: 5px; }
+@media (max-width: 580px) { .records { padding: 18px 16px; } }
 </style>

@@ -186,14 +186,30 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.task-page {
+  padding: 28px 32px 36px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 10px 28px rgba(56, 37, 23, .045);
+}
+.task-page h1 { font-family: 'STSong', 'Songti SC', 'SimSun', serif; font-size: 30px; letter-spacing: 0; }
 .task-page__head {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
 }
+.task-page :deep(.task-filters) { padding: 13px 0 16px; border-bottom: 1px solid var(--border); }
+.task-page :deep(.task-item) { border-radius: 5px; background: var(--bg); transition: border-color 160ms ease-out, background 160ms ease-out; }
+.task-page :deep(.task-item:hover) { border-color: var(--accent-border); }
+.task-page :deep(.task-form) { border-radius: 5px; background: var(--bg); }
+.task-page :deep(.empty-state) { border-radius: 5px; background: var(--bg); }
+@media (max-width: 580px) { .task-page { padding: 18px 16px 24px; } }
 
 .task-page__summary {
   margin-top: 4px;

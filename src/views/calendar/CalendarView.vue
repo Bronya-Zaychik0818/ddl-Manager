@@ -302,11 +302,11 @@ function currentWeek(): void { weekStart.value = startOfWeek(new Date()) }
 /* Unslop by Damir Sokolovsky, CC BY 4.0. Neutral paper, quiet controls, six soft highlighter colors. */
 
 .planner-page {
-  --paper: #ffffff;
-  --paper-line: #f0e6dd;
-  --ink: #242424;
-  --ink-soft: #454545;
-  --ink-muted: #626262;
+  --paper: #fffbf6;
+  --paper-line: #ddcfc0;
+  --ink: #34271f;
+  --ink-soft: #5d4c40;
+  --ink-muted: #79685d;
   --accent: #e8590c;
   --planner-height: clamp(560px, calc(100dvh - 164px), 720px);
   min-width: 0;
@@ -315,14 +315,20 @@ function currentWeek(): void { weekStart.value = startOfWeek(new Date()) }
   color: var(--ink-soft);
   font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
   letter-spacing: 0;
+  padding: 24px;
+  border: 1px solid var(--paper-line);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(56, 37, 23, .045);
 }
 .planner-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; margin-bottom: 12px; }
+.planner-toolbar { padding-bottom: 14px; border-bottom: 1px solid var(--paper-line); }
 .planner-heading { display: flex; align-items: center; gap: 12px; }
 .sidebar-toggle { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--paper-line); border-radius: 8px; background: var(--paper); color: var(--ink-soft); cursor: pointer; }
 .sidebar-toggle:hover { border-color: #ead9c9; background: #fdf6ef; }
 .sidebar-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sidebar-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .planner-title { margin: 0; color: var(--ink); }
+.planner-title { font-family: 'STSong', 'Songti SC', 'SimSun', serif; font-size: 30px; font-weight: 700; }
 .planner-tools { display: flex; flex: none; align-items: center; gap: 20px; }
 .week-controls { display: flex; align-items: center; gap: 4px; }
 .week-controls button, .month-trigger { display: inline-flex; height: 36px; align-items: center; justify-content: center; padding: 0 12px; border: 1px solid var(--paper-line); border-radius: 8px; background: var(--paper); color: var(--ink-soft); font: inherit; font-size: 13px; cursor: pointer; transition: background 160ms ease-out, border-color 160ms ease-out; }
@@ -333,6 +339,11 @@ function currentWeek(): void { weekStart.value = startOfWeek(new Date()) }
 .month-trigger { gap: 8px; height: 44px; padding: 0 12px; border-color: transparent; background: #fdf6ef; color: #454545; }
 .desk-calendar { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .desk-calendar__paper { fill: #ffffff; stroke: none; }
+.planner-page :deep(.week-sheet), .planner-page :deep(.task-sidebar) { border-radius: 5px; }
+.planner-page :deep(.week-head) { background: #f3e9dc; }
+.planner-page :deep(.period-slot), .planner-page :deep(.period-label), .planner-page :deep(.task-sidebar__footer) { background: var(--paper); }
+.planner-page :deep(.day-head--today) { background: #ead8c8; }
+.planner-page :deep(.inbox-switch) { background: #f3e9dc; }
 .planner-workbench { --sidebar-width: 240px; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); gap: 12px; align-items: start; }
 .planner-workbench--collapsed { grid-template-columns: minmax(0, 1fr); }
 .planner-notice { position: fixed; z-index: 10; bottom: 24px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 48px); margin: 0; padding: 12px 20px; border: 1px solid #f3e4d7; border-radius: 10px; background: #fffaf5; box-shadow: 0 4px 16px #3b526210; color: #464646; font-size: 13px; line-height: 20px; }
@@ -346,9 +357,21 @@ function currentWeek(): void { weekStart.value = startOfWeek(new Date()) }
   .planner-tools { gap: 16px; }
 }
 @media (max-width: 560px) {
+  .planner-page { padding: 16px; }
   .planner-title { margin: 0; color: var(--ink); }
   .planner-tools { width: 100%; justify-content: space-between; }
   .month-trigger { height: 36px; }
   .desk-calendar { width: 24px; height: 24px; }
+}
+@media (prefers-color-scheme: dark) {
+  .planner-page {
+    --paper: #211a15;
+    --paper-line: #514034;
+    --ink: #f2e8dc;
+    --ink-soft: #e1d1c0;
+    --ink-muted: #b8a697;
+    --accent: #fb923c;
+    color-scheme: dark;
+  }
 }
 </style>

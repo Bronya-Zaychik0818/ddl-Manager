@@ -6,19 +6,21 @@ import { useReviewNoteStore } from '@/stores/reviewNote'
 import type { ReviewNote } from '@/types/reviewNote'
 import { filterReviewNotes, type NotePreset } from './noteFilters'
 
-const props = defineProps<{ selectedDate: string | null }>()
+const props = defineProps<{ selectedDate: string | null; preview?: boolean; previewNotes?: ReviewNote[] }>()
 const emit = defineEmits<{ clearDate: [] }>()
 const today = new Date()
 const todayKey = dateKey(today)
 const store = useReviewNoteStore()
+const notesSource = computed(() => props.preview ? props.previewNotes ?? [] : store.notes)
 const preset = ref<NotePreset>('all')
 const rangeStart = ref('')
 const rangeEnd = ref('')
-const editingId = ref<string | null>(null)
-const title = ref('')
-const body = ref('')
-const noteDate = ref(todayKey)
-const savedDraft = ref({ title: '', body: '', date: todayKey })
+const firstPreviewNote = props.previewNotes?.[0]
+const editingId = ref<string | null>(props.preview ? firstPreviewNote?.id ?? null : null)
+const title = ref(props.preview ? firstPreviewNote?.title ?? '' : '')
+const body = ref(props.preview ? firstPreviewNote?.body ?? '' : '')
+const noteDate = ref(props.preview ? firstPreviewNote?.date ?? todayKey : todayKey)
+const savedDraft = ref({ title: title.value, body: body.value, date: noteDate.value })
 const message = ref('')
 const error = ref('')
 
@@ -37,11 +39,11 @@ const filterLabel = computed(() => {
   if (preset.value === 'custom') return `自定义：${rangeStart.value || '不限'} 至 ${rangeEnd.value || '不限'}`
   return '全部日期'
 })
-const filteredNotes = computed(() => filterReviewNotes(store.notes, {
+const filteredNotes = computed(() => filterReviewNotes(notesSource.value, {
   selectedDate: props.selectedDate, preset: preset.value, today: todayKey,
   weekStart, monthStart, rangeStart: rangeStart.value, rangeEnd: rangeEnd.value,
 }))
-const selectedNote = computed(() => store.notes.find(note => note.id === editingId.value))
+const selectedNote = computed(() => notesSource.value.find(note => note.id === editingId.value))
 
 function confirmDiscard(): boolean {
   return !dirty.value || window.confirm('当前笔记有未保存的修改。确定放弃修改吗？')
@@ -64,6 +66,7 @@ function editNote(note: ReviewNote): void {
   useDraft({ title: note.title, body: note.body, date: note.date }, note.id)
 }
 function saveNote(): void {
+  if (props.preview) return
   error.value = ''
   if (!title.value.trim() || !body.value.trim() || !noteDate.value) {
     error.value = '请填写归属日期、标题和正文。'
@@ -80,6 +83,7 @@ function saveNote(): void {
   }
 }
 function deleteNote(note: ReviewNote): void {
+  if (props.preview) return
   if (!window.confirm(`确定删除「${note.title}」吗？删除后无法恢复。`)) return
   if (editingId.value === note.id && !confirmDiscard()) return
   try {
@@ -104,7 +108,7 @@ onBeforeRouteLeave(() => confirmDiscard())
   <section class="panel notes-panel" aria-labelledby="notes-heading">
     <div class="section-heading">
       <div><h2 id="notes-heading">复盘笔记</h2><p class="notes-hint">纯文本笔记仅保存在当前浏览器。</p></div>
-      <button type="button" class="btn btn-primary btn-sm" @click="newNote">新增笔记</button>
+      <button type="button" class="btn btn-primary btn-sm" :disabled="preview" @click="newNote">新增笔记</button>
     </div>
     <div class="notes-filters">
       <div class="notes-presets" aria-label="笔记日期筛选">
@@ -127,18 +131,18 @@ onBeforeRouteLeave(() => confirmDiscard())
             </button>
           </li>
         </ul>
-        <p v-else class="empty">{{ store.notes.length ? '当前日期筛选没有笔记。' : '还没有复盘笔记。' }}</p>
+        <p v-else class="empty">{{ notesSource.length ? '当前日期筛选没有笔记。' : '还没有复盘笔记。' }}</p>
       </div>
       <form class="notes-editor" @submit.prevent="saveNote">
         <div class="notes-editor-head"><h3>{{ editingId ? '编辑笔记' : '新笔记' }}</h3><span v-if="dirty" class="badge">未保存</span></div>
         <p v-if="editingId && !filteredNotes.some(note => note.id === editingId)" class="notes-hint">正在编辑的笔记不在当前筛选结果中，草稿已保留。</p>
-        <label class="field">归属日期<input v-model="noteDate" type="date" required /></label>
-        <label class="field">标题<input v-model="title" type="text" maxlength="120" required placeholder="写下复盘主题" /></label>
-        <label class="field">正文<textarea v-model="body" rows="7" required placeholder="记录进展、问题和下一步"></textarea></label>
+        <label class="field">归属日期<input v-model="noteDate" type="date" required :disabled="preview" /></label>
+        <label class="field">标题<input v-model="title" type="text" maxlength="120" required :readonly="preview" placeholder="写下复盘主题" /></label>
+        <label class="field">正文<textarea v-model="body" :rows="preview ? 12 : 7" required :readonly="preview" placeholder="记录进展、问题和下一步"></textarea></label>
         <p v-if="selectedNote" class="notes-meta">创建：{{ new Date(selectedNote.createdAt).toLocaleString('zh-CN') }} · 更新：{{ new Date(selectedNote.updatedAt).toLocaleString('zh-CN') }}</p>
         <p v-if="error" class="form-error" role="alert">{{ error }}</p>
         <p v-if="message" class="notes-success" role="status">{{ message }}</p>
-        <div class="notes-actions"><button type="submit" class="btn btn-primary btn-sm">保存笔记</button><button v-if="selectedNote" type="button" class="btn btn-danger btn-sm" @click="deleteNote(selectedNote)">删除</button></div>
+        <div class="notes-actions"><button type="submit" class="btn btn-primary btn-sm" :disabled="preview">保存笔记</button><button v-if="selectedNote" type="button" class="btn btn-danger btn-sm" :disabled="preview" @click="deleteNote(selectedNote)">删除</button></div>
       </form>
     </div>
   </section>
@@ -171,8 +175,23 @@ onBeforeRouteLeave(() => confirmDiscard())
 .notes-editor textarea { resize: vertical; }
 .notes-actions { margin-top: 4px; }
 .notes-success { color: #2f855a; font-size: 13px; }
+.notes-filters { padding: 10px 12px; border-radius: 8px; background: var(--surface); }
+.notes-presets { gap: 4px; }
+.notes-filter-status { justify-content: space-between; gap: 8px; }
+.notes-layout { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 12px; }
+.notes-list-wrap { padding-right: 12px; border-right: 1px solid var(--border); }
+.notes-count { font-weight: 600; color: var(--text-h); }
+.notes-item { gap: 3px; padding: 9px 11px; border-color: transparent; border-bottom-color: var(--border); border-radius: 6px; }
+.notes-item:hover, .notes-item.active { border-color: var(--accent-border); }
+.notes-item time { color: var(--text); font-variant-numeric: tabular-nums; }
+.notes-item strong { font-weight: 600; }
+.notes-editor { gap: 9px; }
+.notes-editor-head { padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.notes-editor h3 { font-size: 17px; }
+.notes-actions { padding-top: 4px; }
 @media (max-width: 700px) {
   .notes-layout { grid-template-columns: minmax(0, 1fr); }
   .notes-list { max-height: 240px; }
+  .notes-list-wrap { padding-right: 0; padding-bottom: 12px; border-right: 0; border-bottom: 1px solid var(--border); }
 }
 </style>

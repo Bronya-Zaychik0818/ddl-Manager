@@ -320,11 +320,10 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 <style scoped>
 /* 对齐 A/D 公共样式：浅灰卡片 + 细边框，橙色点缀 */
 .focus {
-  --text:#6d5f57; --text-h:#1f140d; --surface:#fdf7f2; --card:#fdf7f2;
-  --border:#efe2d7; --accent:#e8590c; --accent-bg:rgba(232,89,12,.08); --accent-border:rgba(232,89,12,.35);
+  --card: var(--bg);
   font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--text); font-size: 14px; line-height: 1.6;
-  background: #fff; border-radius: 12px; padding: 24px; position: relative;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 32px; position: relative;
   box-sizing: border-box;
 }
 .focus *{box-sizing:border-box;}
@@ -334,7 +333,7 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 .title{font-size:26px;font-weight:700;color:var(--text-h);margin:0 0 5px;}
 .subtitle{margin:0;font-size:14px;color:var(--text);}
 .status{background:var(--accent-bg);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;white-space:nowrap;}
-.status.running{background:rgba(47,158,125,.12);color:#2f9e7d;}
+.status.running{background:color-mix(in srgb, var(--success) 12%, transparent);color:var(--success);}
 
 /* 统计卡 */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px;}
@@ -342,7 +341,7 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 .stat .k{font-size:12px;color:var(--text);margin-bottom:7px;}
 .stat .v{font-size:26px;font-weight:700;color:var(--text-h);line-height:1.1;}
 .stat .v small{font-size:13px;font-weight:400;color:var(--text);margin-left:2px;}
-.stat .d{font-size:11px;color:#9c8c80;margin-top:7px;}
+.stat .d{font-size:11px;color:var(--text);margin-top:7px;}
 
 /* 左右两栏 */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch;margin-bottom:18px;}
@@ -384,12 +383,12 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 .xplbl b{color:var(--text-h);}
 .xpbar{height:9px;background:#fff;border-radius:999px;overflow:hidden;}
 .xpfill{height:100%;border-radius:999px;background:var(--accent);transition:width .4s ease;}
-.xp-note{font-size:11px;color:#9c8c80;margin-top:9px;}
+.xp-note{font-size:11px;color:var(--text);margin-top:9px;}
 
 /* 任务 */
 .tp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
 .tp-head h3{margin:0;}
-.tp-empty{font-size:12px;color:#9c8c80;line-height:1.6;}
+.tp-empty{font-size:12px;color:var(--text);line-height:1.6;}
 .tp-list{display:flex;flex-wrap:wrap;gap:9px;max-height:132px;overflow-y:auto;}
 .tp-item{border:1px solid var(--border);background:#fff;border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text-h);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit;}
 .tp-item.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:600;}
@@ -401,8 +400,8 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 .rec .info{flex:1;min-width:0;}
 .rec .t{font-size:13px;color:var(--text-h);font-weight:500;}
 .rec .s{font-size:11px;color:var(--text);margin-top:3px;}
-.rec .time{font-size:11px;color:#9c8c80;white-space:nowrap;}
-.rec-empty{font-size:12px;color:#9c8c80;padding:14px 0;}
+.rec .time{font-size:11px;color:var(--text);white-space:nowrap;}
+.rec-empty{font-size:12px;color:var(--text);padding:14px 0;}
 .viewall{text-align:center;font-size:12px;color:var(--accent);padding-top:13px;cursor:pointer;}
 
 /* 徽章方块 */
@@ -418,10 +417,31 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 /* 鼓励语（底部、橙色淡底背景框） */
 .cheer{display:flex;align-items:flex-start;gap:10px;background:linear-gradient(90deg,rgba(232,89,12,.12),rgba(232,89,12,.03));border-left:4px solid var(--accent);border-radius:8px;padding:11px 14px;margin-top:16px;}
 .cheer .ic{font-size:16px;line-height:1.3;flex:none;}
-.cheer .tx{font-size:13px;color:#7a4a2e;font-weight:500;line-height:1.55;}
+.cheer .tx{font-size:13px;color:var(--text-h);font-weight:500;line-height:1.55;}
 
-.toast{position:absolute;left:50%;top:30%;transform:translateX(-50%) scale(.8);background:var(--text-h);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap;}
+.toast{position:absolute;left:50%;top:30%;transform:translateX(-50%) scale(.8);background:var(--text-h);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:.25s;z-index:20;pointer-events:none;white-space:nowrap;}
 .toast.on{opacity:1;transform:translateX(-50%) scale(1);}
 
 @media(max-width:1000px){.duo{grid-template-columns:1fr;}.stats{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:1000px){.stat:nth-child(2){border-right:0;}.stat:nth-child(n+3){border-top:1px solid var(--border);}}
+.head { padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.title { font-family: 'STSong', 'Songti SC', 'SimSun', serif; font-size: 30px; letter-spacing: 0; }
+.stats { gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.stat { padding: 14px 18px 18px; border: 0; border-right: 1px solid var(--border); border-radius: 0; background: transparent; }
+.stat:last-child { border-right: 0; }
+.stat .v { font-variant-numeric: tabular-nums; }
+.col-framed { padding: 0; border: 0; background: transparent; }
+.card { border-radius: 5px; background: var(--card); }
+.card h3 { padding-bottom: 10px; border-bottom: 1px solid var(--border); font-family: 'STSong', 'Songti SC', 'SimSun', serif; font-size: 19px; }
+.ps, .pre, .tp-item, .b, .btn-ghost { background: var(--surface); }
+.pet-float { background: var(--surface); }
+.pet-float::before { border-right-color: var(--surface); }
+.xpbar { background: var(--surface); }
+.pre.on, .btn-primary { color: var(--on-accent); }
+@media (max-width: 580px) { .focus { padding: 18px 16px; } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(n+3) { border-top: 1px solid var(--border); } }
+@media (max-width: 580px) {
+  .pet-float { left: 50%; top: -12px; max-width: min(260px, 90%); white-space: normal; transform: translateX(-50%) scale(.85); }
+  .pet-float.show { transform: translateX(-50%) scale(1); }
+  .pet-float::before { display: none; }
+}
 </style>

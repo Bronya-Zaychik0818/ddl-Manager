@@ -1,15 +1,22 @@
 :root {
-  /* 橙白主题：暖灰文字 + 白色底 + 橙色强调 */
-  --text: #6d5f57;
-  --text-h: #1f140d;
-  --bg: #ffffff;
-  --surface: #fdf7f2;
-  --border: #efe2d7;
+  /* 暖纸主题：背景、内容表面、语义状态由主题统一维护。 */
+  --text: #6e6056;
+  --text-h: #34271f;
+  --bg: #f6f0e8;
+  --surface: #fffbf6;
+  --border: #ddcfc0;
   --accent: #e8590c;
   --accent-strong: #b7410e;
   --accent-soft: #fff1e6;
   --accent-bg: rgba(232, 89, 12, 0.1);
   --accent-border: rgba(232, 89, 12, 0.45);
+  --on-accent: #ffffff;
+  --danger: #b23d48;
+  --success: #287a54;
+  --warning: #926318;
+  --control-bg: #fffbf6;
+  --hover-bg: #f1e4d6;
+  --focus-ring: #b7410e;
 
   --sans: system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto,
     sans-serif;
@@ -17,7 +24,7 @@
 
   font: 16px/1.6 var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
@@ -28,16 +35,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #d8b9a4;
-    --text-h: #fff3ea;
-    --bg: #17110d;
-    --surface: #211812;
-    --border: #3a2a1f;
+    --text: #cbb9aa;
+    --text-h: #f2e8dc;
+    --bg: #17120f;
+    --surface: #29211b;
+    --border: #4c3d32;
     --accent: #fb923c;
     --accent-strong: #fdba74;
     --accent-soft: #2a1c13;
     --accent-bg: rgba(251, 146, 60, 0.15);
     --accent-border: rgba(251, 146, 60, 0.5);
+    --on-accent: #21130b;
+    --danger: #f29aa3;
+    --success: #83cfaa;
+    --warning: #e9bb6c;
+    --control-bg: #342920;
+    --hover-bg: #3c2c22;
+    --focus-ring: #fb923c;
+    color-scheme: dark;
   }
 }
 
@@ -93,25 +108,31 @@ code {
   display: flex;
   align-items: center;
   gap: 24px;
-  height: 56px;
-  padding: 0 24px;
+  min-height: 62px;
+  padding: 0 max(24px, calc((100vw - 1172px) / 2));
   border-bottom: 1px solid var(--border);
   background: var(--surface);
+  box-shadow: 0 2px 12px rgba(56, 37, 23, .035);
 }
 
 .app-brand {
-  font-weight: 600;
+  font-family: Georgia, 'STSong', serif;
+  font-size: 19px;
+  font-weight: 700;
   color: var(--text-h);
 }
 
 .app-nav {
   display: flex;
-  gap: 4px;
+  align-self: stretch;
+  gap: 8px;
 }
 
 .app-nav a {
-  padding: 6px 12px;
-  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px 3px;
+  border-bottom: 3px solid transparent;
   color: var(--text);
   font-size: 14px;
   text-decoration: none;
@@ -122,21 +143,22 @@ code {
 
 .app-nav a:hover {
   color: var(--text-h);
-  background: var(--accent-bg);
+  background: transparent;
 }
 
 .app-nav a.router-link-active {
-  color: var(--accent);
+  color: var(--text-h);
   font-weight: 600;
-  background: var(--accent-bg);
+  border-bottom-color: var(--accent);
+  background: transparent;
 }
 
 .app-main {
   flex: 1;
   width: 100%;
-  max-width: 1126px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 26px 24px 40px;
   box-sizing: border-box;
 }
 
@@ -145,7 +167,7 @@ code {
     height: auto;
     flex-wrap: wrap;
     gap: 4px;
-    padding: 10px 16px;
+    padding: 10px 16px 0;
   }
 
   .app-nav {
@@ -183,6 +205,7 @@ code {
   border-radius: 8px;
   font: inherit;
   font-size: 14px;
+  min-height: 40px;
   cursor: pointer;
   transition:
     background 0.2s,
@@ -192,7 +215,7 @@ code {
 
 .btn-primary {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
@@ -214,17 +237,23 @@ code {
 .btn-danger {
   background: transparent;
   border-color: var(--border);
-  color: #d14343;
+  color: var(--danger);
 }
 
 .btn-danger:hover {
-  background: rgba(209, 67, 67, 0.1);
-  border-color: rgba(209, 67, 67, 0.5);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 48%, var(--border));
 }
 
 .btn-sm {
   padding: 4px 10px;
   font-size: 13px;
+  min-height: 36px;
+}
+.btn:focus-visible,
+.app-nav a:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
 }
 
 .field {
@@ -246,7 +275,7 @@ code {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--bg);
+  background: var(--control-bg);
   color: var(--text-h);
   font: inherit;
   font-size: 14px;
@@ -257,10 +286,10 @@ code {
   min-height: 56px;
 }
 
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  outline: 2px solid var(--accent-border);
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
 }
 
@@ -270,12 +299,12 @@ code {
 }
 
 .required {
-  color: #d14343;
+  color: var(--danger);
 }
 
 .form-error {
   font-size: 13px;
-  color: #d14343;
+  color: var(--danger);
 }
 
 .badge {
@@ -291,21 +320,21 @@ code {
 }
 
 .badge--priority-high {
-  color: #d14343;
-  border-color: rgba(209, 67, 67, 0.4);
-  background: rgba(209, 67, 67, 0.08);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
 }
 
 .badge--priority-medium {
-  color: #b7791f;
-  border-color: rgba(183, 121, 31, 0.4);
-  background: rgba(183, 121, 31, 0.08);
+  color: var(--warning);
+  border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+  background: color-mix(in srgb, var(--warning) 8%, transparent);
 }
 
 .badge--priority-low {
-  color: #2f855a;
-  border-color: rgba(47, 133, 90, 0.4);
-  background: rgba(47, 133, 90, 0.08);
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
+  background: color-mix(in srgb, var(--success) 8%, transparent);
 }
 
 .badge--in-progress {
@@ -315,6 +344,61 @@ code {
 }
 
 .badge--done {
-  color: #2f855a;
-  border-color: rgba(47, 133, 90, 0.4);
+  color: var(--success);
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
+}
+
+/* Dark surfaces for modules with local, light-only palettes. */
+@media (prefers-color-scheme: dark) {
+  .btn-primary { color: var(--on-accent); }
+  .task-page .toast--ok { border-color: #386b51; background: #1d3328; }
+  .task-page .toast--error { border-color: #75424a; background: #382126; }
+
+  .planner-page .sidebar-toggle:hover,
+  .planner-page .week-controls button:hover,
+  .planner-page .month-trigger,
+  .planner-page .month-trigger:hover,
+  .planner-page .inbox-switch,
+  .planner-page .inbox-switch:hover,
+  .planner-page .overview-task--selected,
+  .planner-page .day-head--today { background: #38291f !important; color: var(--ink) !important; border-color: var(--paper-line) !important; }
+  .planner-page .task-search,
+  .planner-page .task-checkbox,
+  .planner-page .task-sidebar__footer,
+  .planner-page .week-head,
+  .planner-page .period-label,
+  .planner-page .period-slot,
+  .planner-page .period-slot:nth-child(even),
+  .planner-page .period-slot--today,
+  .planner-page .period-slot--target { background: var(--paper) !important; color: var(--ink-soft) !important; }
+  .planner-page .period-label strong,
+  .planner-page .inbox-task h3,
+  .planner-page .schedule-card,
+  .planner-page .schedule-card__time,
+  .planner-page .overview-task__range,
+  .planner-page .inbox-task__range,
+  .planner-page .text-action,
+  .planner-page .inbox-switch__description { color: var(--ink-soft) !important; }
+  .planner-page .inbox-task,
+  .planner-page .schedule-card { background: color-mix(in srgb, var(--task-wash, #8a674d) 20%, var(--paper)) !important; border-color: var(--paper-line) !important; }
+  .planner-page .planner-notice { background: #30231c !important; border-color: var(--paper-line) !important; color: var(--ink) !important; }
+  .planner-page .planner-storage-error { background: #3d2228 !important; border-color: #75424a !important; color: #f2aab0 !important; }
+  .planner-page .desk-calendar__paper { fill: var(--paper) !important; }
+  .planner-page .task-sidebar__scroll { scrollbar-color: #71543d transparent; }
+  .month-overview, .schedule-dialog, .delete-task-dialog { background: var(--surface) !important; border-color: var(--border) !important; color: var(--text-h) !important; color-scheme: dark !important; }
+  .month-paper__header h2, .schedule-form__header h2, .delete-window-copy h2,
+  .delete-task-name { color: var(--text-h) !important; }
+  .month-grid__weekdays, .schedule-form__header p, .schedule-form__help,
+  .schedule-form__footer > span, .delete-task-dialog #delete-task-detail { color: var(--text) !important; border-color: var(--border) !important; }
+  .month-button, .month-day__number, .schedule-form label, .delete-window-copy p { color: var(--text-h) !important; }
+  .month-button:hover, .month-day--today .month-day__number { background: var(--hover-bg) !important; color: var(--text-h) !important; }
+  .dialog-close { background: var(--hover-bg) !important; color: var(--text-h) !important; }
+  .range-duration, .range-tip { color: var(--text) !important; }
+  .schedule-dialog input, .schedule-dialog textarea, .schedule-dialog select,
+  .schedule-dialog .dialog-secondary, .schedule-dialog .dialog-primary,
+  .delete-window-actions button { background: var(--control-bg) !important; border-color: var(--border) !important; color: var(--text-h) !important; }
+  .schedule-form__footer { border-color: var(--border) !important; }
+  .schedule-form__error { color: var(--danger) !important; }
+  .delete-window-bar { color: #fff !important; }
+
 }

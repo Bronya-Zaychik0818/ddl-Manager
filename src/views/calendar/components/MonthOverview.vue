@@ -131,7 +131,7 @@ onMounted(() => dialog.value?.showModal())
 .month-paper__header h2 { margin: 0; color: #242424; font-size: 22px; font-weight: 500; line-height: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .month-button { display: flex; width: 32px; height: 32px; flex: none; align-items: center; justify-content: center; padding: 0; border: none; border-radius: 8px; background: transparent; color: #555555; cursor: pointer; }
 .month-button:hover { background: #fdf6ef; }
-.month-button:focus-visible { outline: 2px solid #e8590c; outline-offset: 2px; }
+.month-button:focus-visible { outline: 2px solid #e8590c; outline-offset: -2px; }
 .month-button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .month-button--close { position: absolute; top: -12px; right: -12px; }
 .month-grid__weekdays, .month-grid__dates { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }

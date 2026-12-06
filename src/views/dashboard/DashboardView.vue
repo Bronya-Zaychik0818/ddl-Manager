@@ -3,12 +3,18 @@ import { computed, ref } from 'vue'
 import { dailyStats, dateKey, history, parseDate, periodDays, summarize, type Period } from './metrics'
 import type { DashboardTask, FocusSession } from './types'
 import ReviewNotes from './ReviewNotes.vue'
+import { dashboardPreview } from './previewFixtures'
 import './dashboard.css'
 
 const props = defineProps<{ tasks: DashboardTask[]; focusSessions: FocusSession[]; focusDemo?: boolean }>()
 type HistoryFilter = 'all' | 'task' | 'focus'
 
 const today = new Date()
+const previewMode = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('preview') : null
+const isPreview = previewMode === 'full' || previewMode === 'empty'
+const previewData = previewMode === 'full' ? dashboardPreview(today) : null
+const tasks = computed(() => isPreview ? previewData?.tasks ?? [] : props.tasks)
+const focusSessions = computed(() => isPreview ? previewData?.focusSessions ?? [] : props.focusSessions)
 const todayKey = dateKey(today)
 const period = ref<Period>('week')
 const periodAnchor = ref(new Date(today.getFullYear(), today.getMonth(), today.getDate()))
@@ -16,11 +22,11 @@ const selectedDate = ref<string | null>(null)
 const historyFilter = ref<HistoryFilter>('all')
 const showAllHistory = ref(false)
 
-const summary = computed(() => summarize(props.tasks, props.focusSessions, today))
+const summary = computed(() => summarize(tasks.value, focusSessions.value, today))
 const missingCompletionDates = computed(() => summary.value.undatedCompleted > 0)
-const days = computed(() => dailyStats(props.tasks, props.focusSessions, periodDays(period.value, periodAnchor.value)))
+const days = computed(() => dailyStats(tasks.value, focusSessions.value, periodDays(period.value, periodAnchor.value)))
 const elapsedDays = computed(() => days.value.filter(day => day.key <= todayKey))
-const heatmapDays = computed(() => dailyStats(props.tasks, props.focusSessions,
+const heatmapDays = computed(() => dailyStats(tasks.value, focusSessions.value,
   Array.from({ length: 84 }, (_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - 83 + i))))
 const focusTotal = computed(() => elapsedDays.value.reduce((sum, day) => sum + day.focusMinutes, 0))
 const completedTotal = computed(() => elapsedDays.value.reduce((sum, day) => sum + day.completed, 0))
@@ -32,9 +38,9 @@ const periodLabel = computed(() => {
 })
 const isCurrentPeriod = computed(() => periodDays(period.value, periodAnchor.value).some(day => dateKey(day) === todayKey))
 const selectedStats = computed(() => selectedDate.value
-  ? dailyStats(props.tasks, props.focusSessions, [new Date(`${selectedDate.value}T00:00:00`)])[0]
+  ? dailyStats(tasks.value, focusSessions.value, [new Date(`${selectedDate.value}T00:00:00`)])[0]
   : null)
-const allRecords = computed(() => history(props.tasks, props.focusSessions).filter(event => {
+const allRecords = computed(() => history(tasks.value, focusSessions.value).filter(event => {
   const date = parseDate(event.at)
   return date && dateKey(date) <= todayKey
 }))
@@ -77,15 +83,16 @@ const dayDescription = (key: string, completed: number, minutes: number) =>
 <template>
   <section class="dashboard page">
     <header class="dash-header">
-      <div><h1>学习与任务复盘</h1><p class="subheading">把完成的任务和专注时间，变成看得见的进展。</p></div>
-      <span v-if="focusDemo" class="badge demo-badge">任务：真实数据 · 专注：模拟数据</span>
+      <div class="dash-title"><p class="dash-kicker">学习手账 <span>／</span> 数据复盘</p><h1>学习与任务复盘</h1><p class="subheading">把完成的任务和专注时间，变成看得见的进展。</p></div>
+      <div class="dash-header-side"><time :datetime="todayKey">{{ today.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }) }}</time><span v-if="focusDemo && !isPreview" class="badge demo-badge">任务：真实数据 · 专注：模拟数据</span></div>
     </header>
+    <nav v-if="isPreview" class="preview-switch" aria-label="Dashboard 预览状态"><span>只读预览 · 不写入本地数据</span><a href="/dashboard?preview=full" :aria-current="previewMode === 'full' ? 'page' : undefined">有数据</a><a href="/dashboard?preview=empty" :aria-current="previewMode === 'empty' ? 'page' : undefined">空数据</a><a href="/dashboard">返回真实数据</a></nav>
 
     <section class="summary-grid" aria-label="概览数据">
       <article class="metric-card"><span>任务总数</span><strong>{{ summary.total }}</strong><small>当前任务列表</small></article>
-      <article class="metric-card"><span>已完成</span><strong>{{ summary.completed }}</strong><small>完成率 {{ summary.completionRate }}%</small></article>
+      <article class="metric-card metric-card--lead"><span>已完成</span><strong>{{ summary.completed }}</strong><small>完成率 {{ summary.completionRate }}%</small></article>
       <article class="metric-card"><span>今日完成</span><strong>{{ missingCompletionDates ? '—' : summary.todayCompleted }}</strong><small>{{ missingCompletionDates ? '缺少完成时间，无法统计' : '有完成时间的任务' }}</small></article>
-      <article class="metric-card"><span>今日专注</span><strong>{{ summary.todayFocus }}<em> 分钟</em></strong><small>{{ focusDemo ? '模拟专注记录' : '实际记录时长' }}</small></article>
+      <article class="metric-card metric-card--focus"><span>今日专注</span><strong>{{ summary.todayFocus }}<em> 分钟</em></strong><small>{{ focusDemo ? '模拟专注记录' : '实际记录时长' }}</small></article>
       <article class="metric-card alert"><span>已逾期</span><strong>{{ summary.overdue }}</strong><small>未完成且截止日期已过</small></article>
     </section>
 
@@ -133,6 +140,6 @@ const dayDescription = (key: string, completed: number, minutes: number) =>
         <p v-if="!filteredRecords.length" class="empty">{{ selectedDate || historyFilter !== 'all' ? '当前筛选没有记录。' : '暂无带时间的完成或专注记录。' }}</p>
       </article>
     </section>
-    <ReviewNotes :selected-date="selectedDate" @clear-date="clearSelection" />
+    <ReviewNotes :selected-date="selectedDate" :preview="isPreview" :preview-notes="previewData?.notes ?? []" @clear-date="clearSelection" />
   </section>
 </template>
