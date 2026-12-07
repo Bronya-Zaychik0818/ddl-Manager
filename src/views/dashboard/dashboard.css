@@ -1,6 +1,7 @@
 .dashboard {
   width: 100%;
   min-width: 0;
+  box-sizing: border-box;
   gap: 0;
 }
 .dashboard .dash-header,
@@ -229,13 +230,13 @@
 
 /* Study ledger: warm paper, quiet rules, useful contrast. Scoped to Dashboard. */
 .dashboard {
-  --paper: #faf7f2;
+  --paper: var(--surface);
   --paper-raised: #ffffff;
-  --paper-ink: #382a22;
-  --paper-muted: #79685d;
-  --paper-rule: #d9c9b9;
-  --paper-rust: #ad6042;
-  --paper-wash: #ead8c9;
+  --paper-ink: #2f241e;
+  --paper-muted: #68564a;
+  --paper-rule: #cdb9a6;
+  --paper-rust: #914a30;
+  --paper-wash: #e8d4c2;
   color: var(--paper-ink);
   background: var(--paper);
   border: 1px solid var(--paper-rule);
@@ -315,13 +316,15 @@
   .dashboard .summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dashboard .metric-card:nth-child(3) { border-right: 0; }
   .dashboard .metric-card:nth-child(n+4) { border-top: 1px solid var(--paper-rule); }
+  .dashboard .metric-card:last-child { grid-column: span 2; }
   .dashboard .lower-grid { grid-template-columns: 1fr; gap: 0; }
 }
 @media (max-width: 580px) {
   .dashboard { padding: 18px 16px 26px; border-radius: 0; }
   .dashboard .dash-header { align-items: flex-start; }
   .dashboard .dash-header h1 { font-size: 28px; }
-  .dashboard .dash-header-side { align-items: flex-start; }
+  .dashboard .dash-header-side { width: 100%; align-items: flex-start; }
+  .dashboard .dash-header-side time { white-space: normal; }
   .dashboard .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dashboard .metric-card { min-height: 93px; padding: 13px 10px; }
   .dashboard .metric-card:nth-child(3) { border-right: 1px solid var(--paper-rule); border-top: 1px solid var(--paper-rule); }
@@ -341,7 +344,7 @@
 .dashboard .notes-item time { color: var(--paper-rust); }
 .dashboard .notes-editor-head { border-color: var(--paper-rule); }
 .dashboard .notes-editor .field { color: var(--paper-muted); font-size: 12px; font-weight: 600; }
-.dashboard .notes-editor .field input, .dashboard .notes-editor .field textarea, .dashboard .notes-range input { background: #fffdf9; border-color: var(--paper-rule); color: var(--paper-ink); }
+.dashboard .notes-editor .field input, .dashboard .notes-editor .field textarea, .dashboard .notes-range input { background: var(--paper-raised); border-color: var(--paper-rule); color: var(--paper-ink); }
 .dashboard .notes-editor textarea { min-height: 180px; line-height: 1.8; white-space: pre-wrap; }
 .dashboard .notes-editor input[readonly], .dashboard .notes-editor textarea[readonly] { cursor: default; }
 .dashboard .notes-editor .btn:disabled, .dashboard .notes-panel .btn:disabled { opacity: .5; cursor: not-allowed; }

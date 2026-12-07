@@ -2,7 +2,7 @@
   /* 暖纸主题：背景、内容表面、语义状态由主题统一维护。 */
   --text: #6e6056;
   --text-h: #34271f;
-  --bg: #faf7f2;
+  --bg: #fffdfb;
   --surface: #ffffff;
   --border: #ddcfc0;
   --accent: #e8590c;
@@ -15,7 +15,7 @@
   --success: #287a54;
   --warning: #926318;
   --control-bg: #ffffff;
-  --hover-bg: #f1e4d6;
+  --hover-bg: #f8f1e9;
   --focus-ring: #b7410e;
 
   --sans: system-ui, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto,
