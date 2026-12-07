@@ -302,7 +302,7 @@ function currentWeek(): void { weekStart.value = startOfWeek(new Date()) }
 /* Unslop by Damir Sokolovsky, CC BY 4.0. Neutral paper, quiet controls, six soft highlighter colors. */
 
 .planner-page {
-  --paper: #fffbf6;
+  --paper: #ffffff;
   --paper-line: #ddcfc0;
   --ink: #34271f;
   --ink-soft: #5d4c40;

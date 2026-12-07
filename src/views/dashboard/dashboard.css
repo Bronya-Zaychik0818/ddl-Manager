@@ -229,8 +229,8 @@
 
 /* Study ledger: warm paper, quiet rules, useful contrast. Scoped to Dashboard. */
 .dashboard {
-  --paper: #f7f0e7;
-  --paper-raised: #fffaf4;
+  --paper: #faf7f2;
+  --paper-raised: #ffffff;
   --paper-ink: #382a22;
   --paper-muted: #79685d;
   --paper-rule: #d9c9b9;

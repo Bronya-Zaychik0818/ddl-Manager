@@ -2,8 +2,8 @@
   /* 暖纸主题：背景、内容表面、语义状态由主题统一维护。 */
   --text: #6e6056;
   --text-h: #34271f;
-  --bg: #f6f0e8;
-  --surface: #fffbf6;
+  --bg: #faf7f2;
+  --surface: #ffffff;
   --border: #ddcfc0;
   --accent: #e8590c;
   --accent-strong: #b7410e;
@@ -14,7 +14,7 @@
   --danger: #b23d48;
   --success: #287a54;
   --warning: #926318;
-  --control-bg: #fffbf6;
+  --control-bg: #ffffff;
   --hover-bg: #f1e4d6;
   --focus-ring: #b7410e;
 
