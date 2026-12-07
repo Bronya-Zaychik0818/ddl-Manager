@@ -1,11 +1,10 @@
 <script setup lang="ts">
 // C 模块：专注计时与宠物（首页/路由由 A 负责，本组件仅提供专注视图）
-import { ref, computed, onUnmounted } from 'vue'
+import { ref, computed, onUnmounted, onMounted, nextTick, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import PetFigure from './components/PetFigure.vue'
 import BadgeIcon from './components/BadgeIcon.vue'
 import BadgeWallView from './BadgeWallView.vue'
-import FocusRecordView from './FocusRecordView.vue'
 import { PETS, BADGES } from './data'
 import type { PetKey } from './types'
 import { ensurePinia } from './ensurePinia'
@@ -21,8 +20,8 @@ const store = useFocusStore()
 const taskStore = useTaskStore()
 const { allTasks } = storeToRefs(taskStore)
 
-// 视图切换：专注页 / 徽章墙 / 专注记录（内嵌，不依赖 A 的路由）
-type View = 'focus' | 'badges' | 'records'
+// 视图切换：专注页 / 徽章墙（专注记录已并入主页记录卡，不再单独成页）
+type View = 'focus' | 'badges'
 const view = ref<View>('focus')
 function goto(v: View): void {
   view.value = v
@@ -115,7 +114,10 @@ function onComplete(): void {
   left.value = total.value
 }
 
-onUnmounted(() => stop())
+onUnmounted(() => {
+  stop()
+  window.removeEventListener('resize', fitRecordHeight)
+})
 
 // ---- 宠物互动 ----
 const quotes = ['加油呀，我陪着你~', '专注的样子最好看啦', '别走神哦，我盯着你呢', '再坚持一下就完成啦', '你超棒的，继续！']
@@ -164,8 +166,6 @@ const todaySessions = computed(() => {
   const today = new Date().toDateString()
   return store.records.filter((r) => new Date(r.finishedAt).toDateString() === today).length
 })
-// 记录卡：最近 3 条，供首页预览
-const recentRecords = computed(() => store.records.slice(0, 3))
 function recordTime(ts: number): string {
   const d = new Date(ts)
   const p = (n: number) => String(n).padStart(2, '0')
@@ -174,6 +174,31 @@ function recordTime(ts: number): string {
 function petName(key: PetKey): string {
   return PETS.find((p) => p.key === key)?.name ?? '宠物'
 }
+
+// ---- 记录卡高度：按徽章卡自然高度反推列表高度，底部齐平、超出自动滚动 ----
+const blocksRef = ref<HTMLElement | null>(null)
+const recListRef = ref<HTMLElement | null>(null)
+function fitRecordHeight(): void {
+  const cards = blocksRef.value?.children
+  if (!cards || cards.length < 2 || !recListRef.value) return
+  const recCard = cards[0] as HTMLElement
+  const badgeCard = cards[1] as HTMLElement
+  const cheer = recCard.querySelector('.cheer') as HTMLElement | null
+  const h3 = recCard.querySelector('h3') as HTMLElement | null
+  if (!cheer || !h3) return
+  // align-items:start 下徽章卡为自然高度，量它作为目标高度
+  const target = badgeCard.getBoundingClientRect().height
+  const pad = parseFloat(getComputedStyle(recCard).paddingTop) * 2
+  const avail = target - pad
+    - h3.getBoundingClientRect().height - parseFloat(getComputedStyle(h3).marginBottom)
+    - cheer.getBoundingClientRect().height - parseFloat(getComputedStyle(cheer).marginTop)
+  recListRef.value.style.height = Math.max(120, avail) + 'px'
+}
+onMounted(() => {
+  nextTick(fitRecordHeight)
+  window.addEventListener('resize', fitRecordHeight)
+})
+watch(() => store.records.length, () => nextTick(fitRecordHeight))
 
 // ---- 供外部读取的今日专注分钟（首页统计对接用，只读） ----
 defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
@@ -192,9 +217,8 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
       <span class="status" :class="{ running: running }">● {{ statusText }}</span>
     </div>
 
-    <!-- 内嵌子视图：徽章墙 / 专注记录（A 的路由没有这两个页面，故在模块内部切换） -->
+    <!-- 内嵌子视图：徽章墙（专注记录已并入主页记录卡，不再单独成页） -->
     <BadgeWallView v-if="view === 'badges'" @back="goto('focus')" />
-    <FocusRecordView v-else-if="view === 'records'" @back="goto('focus')" />
 
     <template v-else>
     <!-- 块1：统计卡 -->
@@ -285,20 +309,21 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
       </div>
     </div>
 
-    <!-- 块3：专注记录 / 徽章解锁 -->
-    <div class="duo">
+    <!-- 块3：专注记录 / 徽章解锁（记录全部展示、超出自动滚动，不再单独成页） -->
+    <div class="duo blocks" ref="blocksRef">
       <div class="card">
-        <h3>专注记录 <span class="more" @click="goto('records')">查看全部 →</span></h3>
-        <div v-if="recentRecords.length === 0" class="rec-empty">还没有记录，完成一轮专注后这里会记下你的努力～</div>
-        <div v-for="r in recentRecords" :key="r.id" class="rec">
-          <span class="dot"></span>
-          <div class="info">
-            <div class="t">专注 {{ r.minutes }} 分钟</div>
-            <div class="s">{{ petName(r.petKey) }} 陪伴<span v-if="r.taskTitle"> · {{ r.taskTitle }}</span></div>
+        <h3>专注记录 <span class="count">共 {{ store.records.length }} 条</span></h3>
+        <div ref="recListRef" class="rec-list">
+          <div v-if="store.records.length === 0" class="rec-empty">还没有记录，完成一轮专注后这里会记下你的努力～</div>
+          <div v-for="r in store.records" :key="r.id" class="rec">
+            <span class="dot"></span>
+            <div class="info">
+              <div class="t">专注 {{ r.minutes }} 分钟</div>
+              <div class="s">{{ petName(r.petKey) }} 陪伴<span v-if="r.taskTitle"> · {{ r.taskTitle }}</span></div>
+            </div>
+            <div class="time">{{ recordTime(r.finishedAt) }}</div>
           </div>
-          <div class="time">{{ recordTime(r.finishedAt) }}</div>
         </div>
-        <div class="viewall" @click="goto('records')">查看全部 {{ store.sessions }} 条记录</div>
         <div class="cheer"><span class="ic">🌱</span><span class="tx">每一次专注都值得被记住，回头看看，你已经坚持了这么久～</span></div>
       </div>
       <div class="card">
@@ -389,20 +414,31 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 .tp-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
 .tp-head h3{margin:0;}
 .tp-empty{font-size:12px;color:var(--text);line-height:1.6;}
-.tp-list{display:flex;flex-wrap:wrap;gap:9px;max-height:132px;overflow-y:auto;}
-.tp-item{border:1px solid var(--border);background:#fff;border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text-h);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit;}
-.tp-item.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);font-weight:600;}
+/* 竖排无框，但高度封顶、超出滚动，避免任务多时把卡片撑大 */
+.tp-list{display:flex;flex-direction:column;gap:2px;max-height:180px;overflow-y:auto;padding-right:2px;}
+.tp-list::-webkit-scrollbar{width:6px;}
+.tp-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:999px;}
+.tp-item{border:none;border-bottom:1px solid var(--border);background:transparent;border-radius:0;padding:9px 6px;font-size:13px;color:var(--text-h);text-align:left;cursor:pointer;font-family:inherit;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tp-item:last-child{border-bottom:none;}
+.tp-item.on{color:var(--accent);background:var(--accent-bg);font-weight:600;border-radius:6px;border-bottom-color:transparent;}
 
 /* 记录 */
-.rec{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border);}
-.rec:last-of-type{border-bottom:none;}
+.duo.blocks{align-items:start;}
+.duo > .card{display:flex;flex-direction:column;min-height:0;}
+.duo > .card .cheer{margin-top:16px;flex:none;}
+.card h3 .count{font-size:12px;font-weight:400;color:var(--text);}
+/* 列表高度由 JS 按徽章卡反推，超出自动滚动 */
+.rec-list{overflow-y:auto;padding-right:2px;min-height:120px;}
+.rec-list::-webkit-scrollbar{width:6px;}
+.rec-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:999px;}
+.rec{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);}
+.rec:last-child{border-bottom:none;}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;}
 .rec .info{flex:1;min-width:0;}
 .rec .t{font-size:13px;color:var(--text-h);font-weight:500;}
-.rec .s{font-size:11px;color:var(--text);margin-top:3px;}
+.rec .s{font-size:11px;color:var(--text);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .rec .time{font-size:11px;color:var(--text);white-space:nowrap;}
-.rec-empty{font-size:12px;color:var(--text);padding:14px 0;}
-.viewall{text-align:center;font-size:12px;color:var(--accent);padding-top:13px;cursor:pointer;}
+.rec-empty{text-align:center;font-size:13px;color:var(--text);padding:28px 0;}
 
 /* 徽章方块 */
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
@@ -433,7 +469,7 @@ defineExpose({ totalMinutes: computed(() => store.totalMinutes) })
 .col-framed { padding: 0; border: 0; background: transparent; }
 .card { border-radius: 5px; background: var(--card); }
 .card h3 { padding-bottom: 10px; border-bottom: 1px solid var(--border); font-family: 'STSong', 'Songti SC', 'SimSun', serif; font-size: 19px; }
-.ps, .pre, .tp-item, .b, .btn-ghost { background: var(--surface); }
+.ps, .pre, .b, .btn-ghost { background: var(--surface); }
 .pet-float { background: var(--surface); }
 .pet-float::before { border-right-color: var(--surface); }
 .xpbar { background: var(--surface); }
